@@ -4,9 +4,8 @@
  "lang": "fr",
  "description": "Horaire, résultats, classements et prédictions : Tournoi hockey féminin Laurentides. Site non officiel.",
  "start_url": "./",
- "scope": "./",
+ "scope": "/",
  "display": "standalone",
- "background_color": "#1d2c63",
  "theme_color": "#1d2c63",
  "icons": [
   {

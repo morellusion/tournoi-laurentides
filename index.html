@@ -178,14 +178,14 @@ tr.hl td:first-child{box-shadow:inset 4px 0 0 var(--violet)}
 select{font:500 15px var(--body);background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:8px 10px;border-radius:3px;max-width:100%}
 .foot{margin-top:48px;color:var(--muted);font-size:13px}
 .strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px 2px 14px;margin:0 -2px;scrollbar-width:thin}
-.sc-card{flex:none;width:208px;scroll-snap-align:center;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--silver);border-radius:3px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;position:relative;transition:transform .15s,box-shadow .15s}
+.sc-card{flex:none;width:236px;scroll-snap-align:center;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--silver);border-radius:3px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;position:relative;transition:transform .15s,box-shadow .15s}
 .sc-card:hover{transform:translateY(-2px);box-shadow:0 6px 16px color-mix(in srgb,var(--ink) 14%,transparent)}
 .sc-card .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;padding:10px 12px 8px}
 .sc-card .dy{font:700 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.1}
 .sc-card .dy b{display:block;font:700 20px var(--display);letter-spacing:.02em;color:var(--ink);margin-top:1px}
 .sc-card .hr{font:700 24px/1 var(--display);color:var(--violet);font-variant-numeric:tabular-nums;white-space:nowrap}
-.sc-card .tt{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:9px;padding:7px 12px;min-height:46px;border-top:1px solid var(--line)}
-.sc-card .tt .nm{font-size:13.5px;font-weight:600;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.sc-card .tt{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px 10px;min-height:46px;border-top:1px solid var(--line)}
+.sc-card .tt .nm{font-size:13px;font-weight:600;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .sc-card .tt.ph .nm{color:var(--muted);font-weight:500}
 .sc-card .tt .sq{min-width:30px;height:30px;padding:0 6px;display:flex;align-items:center;justify-content:center;background:var(--hero);color:#fff;font:700 20px var(--display);font-variant-numeric:tabular-nums}
 .sc-card .tt.win .sq{background:var(--violet);color:var(--surface)}
@@ -431,8 +431,8 @@ ul.rul{margin:0;padding-left:20px;display:grid;gap:6px}
 .nxt{margin-top:14px;padding:14px 16px;border-top:4px solid #e46fb0}
 .nk{font:700 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.nk b{color:#c2407f}
 .nw{font:700 30px/1.1 var(--display);text-transform:uppercase;margin:2px 0 6px}.nw span{color:var(--violet)}
-.no{display:flex;align-items:center;gap:8px;color:var(--muted)}.no b{font-size:17px;color:var(--ink);text-transform:uppercase;font-family:var(--display);font-weight:600}.no b.ph{color:var(--muted)}
-.nm{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 2px;padding:9px 11px;background:var(--violet-soft);border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px}.nm b{color:var(--violet);white-space:nowrap;font-weight:600}
+.nopp{display:flex;align-items:center;gap:8px;color:var(--muted)}.nopp b{font-size:17px;color:var(--ink);text-transform:uppercase;font-family:var(--display);font-weight:600}.nopp b.ph{color:var(--muted)}
+.nmap{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 2px;padding:9px 11px;background:var(--violet-soft);border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px}.nmap b{color:var(--violet);white-space:nowrap;font-weight:600}
 .nxt[data-go]{cursor:pointer}.nxt[data-go]:hover{border-color:var(--violet)}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:12px}
 .kpi{background:var(--surface);padding:7px 10px}
@@ -1187,8 +1187,8 @@ function nextHero(g,id){
   const days=Math.round((Date.parse(dkey(g.start))-Date.parse(tk))/864e5);
   return `<section class="card nxt" data-go="${link(g)}" role="link" tabindex="0" aria-label="${esc(t().gameDetL)}"><div class="nk">${t().nextGame} · <b>${esc(t().relD(days))}</b>${isKO(g)?` · ${esc(stageLab(g))}`:''}</div>
    <div class="nw">${esc(d0.dow)} ${esc(d0.md)} <span>· ${tm(g.start)}</span></div>
-   <div class="no">${home?t().vsLong:t().atLong} ${o.id?lg(o.id,28):''}<b${o.ph?' class="ph"':''}>${esc(o.name)}</b></div>
-   ${ar?`<a class="nm" href="${mapUrl(ar)}" target="_blank" rel="noopener"><span>📍 ${esc(ar.name)}${ar.rink?' · '+esc(ar.rink):''}${ar.city?', '+esc(ar.city):''}</span><b>${t().directions} ↗</b></a>`:''}
+   <div class="nopp">${home?t().vsLong:t().atLong} ${o.id?lg(o.id,28):''}<b${o.ph?' class="ph"':''}>${esc(o.name)}</b></div>
+   ${ar?`<a class="nmap" href="${mapUrl(ar)}" target="_blank" rel="noopener"><span>📍 ${esc(ar.name)}${ar.rink?' · '+esc(ar.rink):''}${ar.city?', '+esc(ar.city):''}</span><b>${t().directions} ↗</b></a>`:''}
    </section>`;
 }
 function tList(list,id){
@@ -1468,7 +1468,7 @@ addEventListener('hashchange',()=>route());route();hsTip();
    to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
    page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
    A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
-const BUILD='ed06fd0172ba';
+const BUILD='c86cb037b6d0';
 let lastCheck=0;
 async function checkBuild(){
   if(Date.now()-lastCheck<30000)return;

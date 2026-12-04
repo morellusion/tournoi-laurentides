@@ -464,6 +464,13 @@ tr.fv td:first-child{box-shadow:inset 4px 0 0 #e46fb0}
 .staff dd{margin:0;font-weight:600;display:flex;flex-wrap:wrap;gap:2px 14px}
 .staff .sfo{color:var(--muted);font-weight:400}
 .staff .sfn{font-weight:400;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+/* team page tabs (Schedule, Players, Analysis), as on the LQHF dashboard */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--surface);flex-wrap:wrap}
+.seg a{font:700 14px var(--display);letter-spacing:.06em;text-transform:uppercase;padding:7px 13px;color:var(--muted);text-decoration:none}
+.seg a[aria-current="true"]{background:var(--hero);color:#fff}
+.tnav{margin:22px 0 4px}
+@media(max-width:600px){.tnav .seg{display:flex;width:100%}.tnav .seg a{flex:1;text-align:center}}
+.kpis.ta{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:16px}
 ul.rul{margin:0;padding-left:20px;display:grid;gap:6px}
 /* team page, as on the LQHF dashboard: the next game, four figures, compact game lists */
 .nxt{margin-top:14px;padding:14px 16px;border-top:4px solid #e46fb0}
@@ -721,8 +728,9 @@ en:{
  menuL:'Categories',gsOpen:'Search',gsPh:'Team, player or game number',gsClear:'Clear the search',gsHint:'A team, an association, a player or a game number (this site’s or Spordle’s), every category.',gsTeams:'Teams',gsGames:'Games',gsPlayers:'Players',gsNone:'No results.',
  goalsT:'Goals',watchT:'Players to watch',watchSub:'top scorers this season',noStats:'No season stats in the data for this team.',staffT:'Team staff',staffUsual:'this season',staffAll:n=>`The staff on the team’s list in Spordle. The number shows on how many of the season’s ${n} game sheets the person was listed.`,staffOnly:'On game sheets only, not on the team’s list',staffOnlyNote:'* Seen on game sheets only, not on the team’s list.',staffGp:(c,n)=>`On the sheet for ${c} of ${n} games`,noStaff:'No staff published.',role:{'Head Coach':'Head coach','Assistant Coach':'Assistant coach','Goaltending Coach':'Goaltending coach','Manager':'Manager','Trainer':'Trainer','Safety Person':'Safety person'},watchG:'Goalie',h2hT:'In this tournament between these two teams',
  finalL:'Final',relD:n=>n<=0?'Today':n===1?'Tomorrow':`In ${n} days`,directions:'Directions',
- ordL:n=>n+(n===1?'st':n===2?'nd':n===3?'rd':'th'),rankW:'Rank',resL:{W:'W',L:'L',T:'T'},resultsW:'Results',gameDetL:'Game details',vsLong:'vs',atLong:'at',ptsL:'points',seasonL:'LQHF season:',dashL:'this team on the season dashboard',
+ ordL:n=>n+(n===1?'st':n===2?'nd':n===3?'rd':'th'),rankW:'Rank',resL:{W:'W',L:'L',T:'T'},resultsW:'Results',gameDetL:'Game details',vsLong:'vs',atLong:'at',ptsL:'points',
  rulesTab:'Rules',liveN:n=>`${n} game${n>1?'s':''} live`,offDoc:'Official document:',
+ tabCal:'Schedule',tabPl:'Players',tabAn:'Analysis',plT:'Players',glT:'Goalies',inTourn:'in the tournament',byPerT:'Goals by period',forL:'For',agL:'Against',oppT:'Opponents',ratingL:'Rating',ratingNote:'Rating: goals per game better (+) or worse (−) than an average team, from every finished season and tournament game (the same as the LQHF dashboard).',
  myTeam:'My team',myTeams:'My teams',pickTeam:'Pick one of my teams',liveT:'In progress',nextT:'Upcoming',recentT:'Recent results',noGamesM:'No games.',rankL:r=>`rank ${r}`,mCols:['GP','W-L-T','PTS','Diff'],followL:'Follow this team',followingL:'Followed: tap to stop following',shareTeamL:'Share this team',shareTeamTxt:n=>`${n} at the ${BR.name}: schedule, scores and standings`,
  infoL:'Explanation',stlTip:'Spordle still shows this game as under way, more than 2 h after its scheduled end: it is shown as over, with the last score entered, which may not be the final score.',
  hsTip:(i,pad)=>`<b>Add this site to your home screen</b>: tap Share ${i}${pad?' (top right)':''} then “Add to Home Screen”.`,hsLabel:'Add to Home Screen',hsClose:'Close',
@@ -809,8 +817,9 @@ fr:{
  menuL:'Catégories',gsOpen:'Rechercher',gsPh:'Équipe, joueuse ou nº de match',gsClear:'Effacer la recherche',gsHint:'Une équipe, une association, une joueuse ou un numéro de match (celui du site ou celui de Spordle), toutes catégories.',gsTeams:'Équipes',gsGames:'Matchs',gsPlayers:'Joueuses',gsNone:'Aucun résultat.',
  goalsT:'Buts',watchT:'Joueuses à surveiller',watchSub:'meilleures pointeuses de la saison',noStats:'Pas de statistiques de saison dans les données pour cette équipe.',staffT:'Personnel d’équipe',staffUsual:'de la saison',staffAll:n=>`Le personnel inscrit à la liste de l’équipe dans Spordle. Le chiffre indique sur combien des ${n} feuilles de match de la saison la personne figurait.`,staffOnly:'Sur les feuilles de match seulement, pas sur la liste de l’équipe',staffOnlyNote:'* Vue sur les feuilles de match seulement, absente de la liste de l’équipe.',staffGp:(c,n)=>`Sur la feuille de ${c} des ${n} matchs`,noStaff:'Pas de personnel publié.',role:{'Head Coach':'Entraîneur-chef','Assistant Coach':'Entraîneur adjoint','Goaltending Coach':'Entraîneur des gardiennes','Manager':'Gérant','Trainer':'Soigneur','Safety Person':'Préposé à la sécurité'},watchG:'Gardienne',h2hT:'Dans ce tournoi entre ces deux équipes',
  finalL:'Final',relD:n=>n<=0?'Aujourd’hui':n===1?'Demain':`Dans ${n} jours`,directions:'Itinéraire',
- ordL:n=>n+(n===1?'re':'e'),rankW:'Classement',resL:{W:'V',L:'D',T:'N'},resultsW:'Résultats',gameDetL:'Détails du match',vsLong:'contre',atLong:'à',ptsL:'points',seasonL:'Saison LQHF :',dashL:'cette équipe sur le tableau de bord de la saison',
+ ordL:n=>n+(n===1?'re':'e'),rankW:'Classement',resL:{W:'V',L:'D',T:'N'},resultsW:'Résultats',gameDetL:'Détails du match',vsLong:'contre',atLong:'à',ptsL:'points',
  rulesTab:'Règlements',liveN:n=>`${n} match${n>1?'s':''} en direct`,offDoc:'Document officiel :',
+ tabCal:'Calendrier',tabPl:'Joueuses',tabAn:'Analyse',plT:'Joueuses',glT:'Gardiennes',inTourn:'dans le tournoi',byPerT:'Buts par période',forL:'Pour',agL:'Contre',oppT:'Adversaires',ratingL:'Cote',ratingNote:'Cote : buts par match de plus (+) ou de moins (−) qu’une équipe moyenne, d’après tous les matchs terminés de saison et de tournois (la même que sur le tableau de bord LQHF).',
  myTeam:'Mon équipe',myTeams:'Mes équipes',pickTeam:'Choisir une de mes équipes',liveT:'En cours',nextT:'À venir',recentT:'Résultats récents',noGamesM:'Aucun match.',rankL:r=>`${r}${r===1?'re':'e'} au classement`,mCols:['PJ','V-D-N','PTS','Diff'],followL:'Suivre cette équipe',followingL:'Équipe suivie : toucher pour ne plus la suivre',shareTeamL:'Partager cette équipe',shareTeamTxt:n=>`${n} – ${BR.name} : horaire, résultats et classement`,
  infoL:'Explication',stlTip:'Spordle indique encore ce match en cours, plus de 2 h après sa fin prévue : il est affiché comme terminé, avec le dernier pointage entré, qui pourrait ne pas être le pointage final.',
  hsTip:(i,pad)=>`<b>Ajoutez le site à votre écran d’accueil</b> : touchez Partager ${i}${pad?' (en haut à droite)':''} puis « Sur l’écran d’accueil ».`,hsLabel:'Ajouter à l’écran d’accueil',hsClose:'Fermer',
@@ -1258,8 +1267,7 @@ function fillPlayers(){
 /* The team page, as on the LQHF dashboard: logo, name, category and pool, Follow and Share; the game in progress or the
    next game (when, against whom, where, with directions); four figures (record, points, rank, goal differential);
    then the games to come and the results, one line per game (the opponent, home or away, the arena; the result on the
-   right), and the roster. A team that plays in the LQHF links to its page on the season dashboard. */
-const DASH='https://morellusion.github.io/lqhf-dashboard/';
+   right), and the roster. */
 function nextHero(g,id,c=D){
   /* c: the game's category (the "My teams" view shows every category's) */
   const home=g.home===id,ok=home?g.away:g.home,o=c===D?slotName(g,home?'away':'home'):{id:ok,name:ok?c.teams[ok]:t().tbd,ph:!ok},ar=c.arenas[g.arena],d0=dd(g.start);
@@ -1290,22 +1298,45 @@ function tList(list,id){
   }
   return out+'</div>';
 }
-function teamView(id){
+/* The team page, as on the LQHF dashboard: the team's card (its band, then its next game or its game in progress), then
+   three tabs. Schedule: the games to come (when there are some) and the results. Players: the staff, the players' and
+   goalies' tournament stats, the season's top scorers. Analysis: the team's figures in the tournament and its rating,
+   its goals by period, its opponents. #team-<id>, #team-<id>/players, #team-<id>/analysis. */
+function teamView(id,seg){
   if(!T[id])return notFound();
+  seg=seg||'schedule';
   const dv=D.div[id]||null,SD=STD[Math.max(0,DIVS.indexOf(dv))]||ST,r=SD.find(x=>x.id===id),rank=SD.indexOf(r)+1,list=G.filter(g=>g.home===id||g.away===id);
-  const ro={};G.forEach(g=>g.lineup.filter(l=>l.t===id).forEach(l=>ro[l.pl]=l));
-  const rl=Object.values(ro).sort((a,b)=>a.no-b.no);
   const fav=FV.has(id),fl=esc(fav?t().followingL:t().followL);
   const live=list.find(isLive),up=list.filter(g=>!shown(g)&&g.status!=='postponed'&&g.status!=='cancelled'),past=list.filter(g=>shown(g)&&!isLive(g)).reverse();
-  const nx=up[0],gd=r.gf-r.ga;
-  const pr=PR[id],dash=pr&&pr.gp&&D.dash?`${DASH}#/${D.dash}/team/${id}`:'';
-  return `<section class="card tcard"><div class="th tchd">${lg(id,72)}<div style="flex:1;min-width:0"><h2>${esc(tn(id))}</h2><div class="tsub">${esc(D.label)}${DIVS.length>1&&dv?' · '+esc(divH(dv)):''}</div></div>
+  const nx=up[0];
+  const head=`<section class="card tcard"><div class="th tchd">${lg(id,72)}<div style="flex:1;min-width:0"><h2>${esc(tn(id))}</h2><div class="tsub">${esc(D.label)}${DIVS.length>1&&dv?' · '+esc(divH(dv)):''}</div></div>
   <div class="tha"><button type="button" class="ib fv${fav?' on':''}" data-act="fav" data-v="${id}" aria-pressed="${fav}" aria-label="${fl}" title="${fl}">${STAR_SVG}</button><button type="button" class="ib sh" data-act="share" data-v="${id}" aria-label="${esc(t().shareTeamL)}" title="${esc(t().shareTeamL)}">${SHARE_SVG}</button></div></div>
-  ${live?`<div class="tclv"><h3>${t().liveT}</h3><ul class="gl">${rowHTML(live,true)}</ul></div>`:nx?nextHero(nx,id):''}</section>
-  ${dash?`<p class="muted tdl">${t().seasonL} <a href="${favLink(dash)}" target="_blank" rel="noopener">${t().dashL} ↗</a></p>`:''}
-  <h2>${t().upcoming} <small>${t().games(up.length)}</small></h2>${tList(up,id)}
-  <h2>${t().resultsW} <small>${t().games(past.length)}</small></h2>${tList(past,id)}
-  <h2>${t().roster}</h2><div class="card">${rl.length?`<ul class="ros">${rl.map(l=>`<li><b>#${l.no}</b>${esc(P[l.pl])}<span>${l.pos}</span></li>`).join('')}</ul>`:`<div class="empty"><b>${t().noRoster}</b>${t().noRosterTip}</div>`}</div>`;
+  ${live?`<div class="tclv"><h3>${t().liveT}</h3><ul class="gl">${rowHTML(live,true)}</ul></div>`:nx?nextHero(nx,id):''}</section>`;
+  const segs=[['schedule',t().tabCal,''],['players',t().tabPl,'/players'],['analysis',t().tabAn,'/analysis']];
+  const nav=`<div class="filters tnav"><div class="seg">${segs.map(([v,l,x])=>`<a href="#team-${id}${x}" aria-current="${seg===v}">${l}</a>`).join('')}</div></div>`;
+  let body='';
+  if(seg==='players'){
+    const R=playerRows(),c=t().pCols,gc=t().gCols,no=n=>n!=null?'#'+n:'';
+    const sk=R.sk.filter(x=>x.t===id).sort((a,b)=>b.pts-a.pts||b.g-a.g||(a.no??99)-(b.no??99)),gl=R.gl.filter(x=>x.t===id);
+    const sf=(D.staff||{})[id],w=(D.watch||{})[id];
+    body=`${sf?`<h2>${t().staffT}</h2><div class="card pad">${staffHTML(sf.sf,sf.n)}<p class="muted" style="margin:8px 0 0;font-size:13px">${t().staffAll(sf.n)}${sf.sf.some(x=>x[3])?' '+t().staffOnlyNote:''}</p></div>`:''}
+    <h2>${t().plT} <small>${t().inTourn}</small></h2>${sk.length?`<div class="card scroll"><table class="ptbl"><tr><th class="n">${c.no}</th><th>${c.pl}</th><th class="n">${c.gp}</th><th class="n">${c.g}</th><th class="n">${c.a}</th><th class="n">${c.pts}</th><th class="n">${c.pim}</th></tr>${sk.map(x=>`<tr><td class="no">${no(x.no)}</td><td class="pl">${esc(P[x.id])}${x.pos&&x.pos!=='F'?` <small class="muted">${esc(x.pos)}</small>`:''}</td><td class="n">${x.gp}</td><td class="n">${x.g}</td><td class="n">${x.a}</td><td class="n"><b>${x.pts}</b></td><td class="n">${x.pim}</td></tr>`).join('')}</table></div>`:`<div class="card empty"><b>${t().noRoster}</b>${t().noRosterTip}</div>`}
+    ${gl.length?`<h2>${t().glT} <small>${t().inTourn}</small></h2><div class="card scroll"><table class="ptbl"><tr><th class="n">${gc.no}</th><th>${gc.pl}</th><th class="n">${gc.gp}</th><th class="n">${gc.ga}</th><th class="n">${gc.gaa}</th><th class="n">${gc.so}</th></tr>${gl.map(x=>`<tr><td class="no">${no(x.no)}</td><td class="pl">${esc(P[x.id])}</td><td class="n">${x.gp}</td><td class="n">${x.ga??'–'}</td><td class="n">${x.gaa!=null?f2(x.gaa):'–'}</td><td class="n">${x.so??'–'}</td></tr>`).join('')}</table></div>`:''}
+    ${w?`<h2>${t().watchT} <small>${t().watchSub}</small></h2><div class="card pad">${w.sk.length?`<table class="watch"><tr><th></th><th class="n">${c.gp}</th><th class="n">${c.g}</th><th class="n">${c.a}</th><th class="n">${c.pts}</th></tr>${w.sk.map(([n,nr,gp,g_,a,pts])=>`<tr><td class="wl">${nr!=null?`<span class="muted">#${nr}</span> `:''}${esc(n)}</td><td class="n">${gp}</td><td class="n">${g_}</td><td class="n">${a}</td><td class="n"><b>${pts}</b></td></tr>`).join('')}</table>`:''}${w.gk?`<p class="wg"><b>${t().watchG} :</b> ${w.gk[1]!=null?`<span class="muted">#${w.gk[1]}</span> `:''}${esc(w.gk[0])} · ${w.gk[3]}-${w.gk[4]}-${w.gk[5]} · ${gc.gaa} ${f2(w.gk[6])}${w.gk[7]?` · ${gc.so} ${w.gk[7]}`:''}</p>`:''}</div>`:''}`;
+  }else if(seg==='analysis'){
+    const tc=t().teamCols,gd=r.gf-r.ga,rt=(D.rt||{})[id];
+    const kp=[[`${r.w}-${r.l}-${r.t}`,t().mCols[1]],[r.pts,t().ptsL],[r.gp?t().ordL(rank):'—',DIVS.length>1?divH(dv):t().rankW],[r.gf,tc[1]],[r.ga,tc[2]],[r.gp?(gd>0?'+'+gd:gd):'—',tc[3]],[r.pim,tc[4]],[rt?(rt.r>0?'+':'')+f2(rt.r):'—',t().ratingL]];
+    const PO=['1','2','3','OT','SO'],per={};past.forEach(g=>g.goals.forEach(x=>{const p=String(x.p),e=per[p]??={f:0,a:0};x.t===id?e.f++:e.a++}));
+    const ps=PO.filter(p=>per[p]||p<'4');
+    const opp={};past.filter(played).forEach(g=>{const o=g.home===id?g.away:g.home;if(!o)return;const e=opp[o]??={w:0,l:0,t:0,gf:0,ga:0};const[us,th]=g.home===id?[g.score.home,g.score.away]:[g.score.away,g.score.home];e.gf+=us;e.ga+=th;e[us>th?'w':us<th?'l':'t']++});
+    body=`<div class="kpis ta">${kp.map(([v,l])=>`<div class="kpi"><b>${esc(String(v))}</b><span>${esc(l)}</span></div>`).join('')}</div>${rt?`<p class="muted" style="font-size:13px;margin:8px 0 0">${t().ratingNote}</p>`:''}
+    <h2>${t().byPerT} <small>${t().inTourn}</small></h2><div class="card scroll"><table><tr><th></th>${ps.map(p=>`<th class="n">${p==='OT'?(LANG==='fr'?'Prol.':'OT'):p==='SO'?(LANG==='fr'?'TB':'SO'):p}</th>`).join('')}</tr>${[['f',t().forL],['a',t().agL]].map(([k,l])=>`<tr><td>${l}</td>${ps.map(p=>`<td class="n">${per[p]?per[p][k]:0}</td>`).join('')}</tr>`).join('')}</table></div>
+    <h2>${t().oppT} <small>${t().inTourn}</small></h2>${Object.keys(opp).length?`<div class="card scroll"><table><tr><th>${t().team}</th><th class="n">${t().mCols[1]}</th><th class="n">${tc[1]}</th><th class="n">${tc[2]}</th></tr>${Object.entries(opp).map(([o,e])=>`<tr><td class="team"><a href="#team-${o}" class="tl" style="color:inherit;text-decoration:none">${lg(o,22)}<span>${esc(tn(o))}</span></a></td><td class="n">${e.w}-${e.l}-${e.t}</td><td class="n">${e.gf}</td><td class="n">${e.ga}</td></tr>`).join('')}</table></div>`:`<div class="card empty">${t().noGamesM}</div>`}`;
+  }else{
+    body=`${up.length?`<h2>${t().upcoming} <small>${t().games(up.length)}</small></h2>${tList(up,id)}`:''}
+    <h2>${t().resultsW} <small>${t().games(past.length)}</small></h2>${tList(past,id)}`;
+  }
+  return head+nav+body;
 }
 function gameView(n){
   const g=byN[n];if(!g)return notFound();
@@ -1380,8 +1411,8 @@ function route(keepScroll){
   FV=new Set(FAVS());chrome();
   const h=(location.hash||'#overview').slice(1);let v='overview',html;
   /* a game by its number (#game-22) or by Spordle's (#game-G22M15B, the LQHF dashboard's links) */
-  const m=h.match(/^(game|team)-([0-9A-Za-z]+)$/),gnum=x=>/^\d+$/.test(x)?+x:(G.find(g=>g.gn===x)||{}).n;
-  if(m){v=m[1]==='game'?'schedule':'overview';html=m[1]==='game'?gameView(gnum(m[2])):teamView(m[2])}
+  const m=h.match(/^(game|team)-([0-9A-Za-z]+)(?:\/(players|analysis))?$/),gnum=x=>/^\d+$/.test(x)?+x:(G.find(g=>g.gn===x)||{}).n;
+  if(m){v=m[1]==='game'?'schedule':'overview';html=m[1]==='game'?gameView(gnum(m[2])):teamView(m[2],m[3])}
   else if(h==='schedule'){v=h;html=schedule()}
   else if(h==='stats'){v=h;html=statsView()}
   else if(h==='mine'){v='';html=mineView()}
@@ -1391,7 +1422,7 @@ function route(keepScroll){
   /* "Mon équipe" first, in pink: the followed teams of this category (named when there are several) */
   /* "Mon équipe" first, in pink: the followed team (of any category). Several followed: "Mes équipes" opens their
      combined view, and its arrow the list of them, as on the LQHF dashboard */
-  const my=[...FV].filter(k=>catOf(k)),onMy=h==='mine'||h.startsWith('team-')&&my.includes(h.slice(5))&&!!T[h.slice(5)];if(onMy)v='';
+  const my=[...FV].filter(k=>catOf(k)),hid=h.startsWith('team-')?h.slice(5).split('/')[0]:'',onMy=h==='mine'||!!hid&&my.includes(hid)&&!!T[hid];if(onMy)v='';
   const CHEV='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const myTabs=my.length===1?`<a class="myt" href="${catHref(catOf(my[0]),'team-'+my[0])}"${onMy?' aria-current="page"':''}>★ ${t().myTeam}</a>`
     :my.length?`<span class="mytg${onMy?' cur':''}"><a class="myt" href="#mine"${h==='mine'?' aria-current="page"':''}>★ ${t().myTeams}</a><button type="button" class="myt" id="mytB" aria-haspopup="true" aria-expanded="false" aria-label="${esc(t().pickTeam)}" title="${esc(t().pickTeam)}">${CHEV}</button></span>`:'';
@@ -1466,9 +1497,9 @@ function mineView(){
     return `<section class="card tcard"><div class="tchd"><a class="tchl" href="${catHref(c,'team-'+k)}">${lgC(c,k,48)}<span style="min-width:0"><b class="tcnm">${esc(c.teams[k])}</b><span class="tsub">${esc(c.label)}${s.gp?` · ${t().rankL(s.rk)}`:''}</span></span></a>
      <div class="tha"><button type="button" class="ib fv${fav?' on':''}" data-act="fav" data-v="${k}" aria-pressed="${fav}" aria-label="${fl}" title="${fl}">${STAR_SVG}</button><button type="button" class="ib sh" data-act="share" data-v="${k}" aria-label="${esc(t().shareTeamL)}" title="${esc(t().shareTeamL)}">${SHARE_SVG}</button></div></div>
      ${lv?`<div class="tclv"><h3>${t().liveT}</h3><ul class="gl">${mRow(c,lv)}</ul></div>`:g?nextHero(g,k,c):''}</section>`};
-  return `<h2>${t().myTeams}</h2><div class="mtg">${ks.map(card).join('')}</div>
+  return `<div class="mtg">${ks.map(card).join('')}</div>
   ${live.length?`<h2>${t().liveT}</h2>${mList(live)}`:''}
-  <div class="mine2"><div><h2>${t().nextT}</h2>${mList(up.slice(0,12))}</div><div><h2>${t().recentT}</h2>${mList(rec.slice(0,12))}</div></div>`;
+  <div class="mine2">${up.length?`<div><h2>${t().nextT}</h2>${mList(up.slice(0,12))}</div>`:''}<div><h2>${t().recentT}</h2>${mList(rec.slice(0,12))}</div></div>`;
 }
 /* the current category first, then the others in their order */
 const CATS=[D,...ALL.cats.filter(c=>c!==D)];
@@ -1553,7 +1584,7 @@ addEventListener('hashchange',()=>route());route();hsTip();
    to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
    page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
    A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
-const BUILD='4b102a0e10c4';
+const BUILD='4ce043cbe3e6';
 let lastCheck=0;
 async function checkBuild(){
   if(Date.now()-lastCheck<30000)return;

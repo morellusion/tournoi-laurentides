@@ -372,14 +372,29 @@ td.wl{white-space:normal}
 .bvs .brel{font:700 13px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--violet);margin-top:6px}
 .bvs .bper{font:600 12px var(--body);color:var(--muted);margin-top:6px}
 .bvs .bper.lv{font-size:13px;color:#c62828}
-.bfoot{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);text-align:left}
-.bfoot.one{grid-template-columns:1fr}
-.bfoot>*{display:flex;gap:8px;align-items:center;padding:10px 12px;font-size:14px;line-height:1.25;color:var(--ink);text-decoration:none;min-width:0}
-.bfoot>*+*{border-left:1px solid var(--line)}
-.bfoot a:hover{background:var(--violet-soft)}
-.bfoot svg{flex:none;width:18px;height:18px;color:var(--violet)}
-.bfoot small{display:block;color:var(--muted);font-size:12.5px}
 .blinks{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:4px 16px;padding:7px 14px 9px;border-top:1px solid var(--line);font-size:13px}
+/* the game's card, as "My team": a dark band (competition and number; the two teams, the score or the time, the state
+   in a badge under it), then the body (date and time, the arena, a round pin button for the directions, the links) */
+.gbh{background:var(--hero);color:#fff;padding-bottom:4px}
+.gbh .meta{color:#c9d6ea}
+.gbh .btour{color:#fff}.gbh .btour small,.gbh .btour i{color:#c9d6ea}.gbh .btour img.btl{box-shadow:none}
+.gbh a.btour:hover b{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.gbh .side b{color:#fff}.gbh .side small{color:#c9d6ea}
+.gbh .side.lose b,.gbh .side.ph b{color:rgba(255,255,255,.55)}
+.gbh a.side:hover b{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.gbh .side img.lg{background:#fff;border-radius:10px;padding:3px;width:64px;height:64px}
+.gbh .big{color:#fff}.gbh .big .l,.gbh .big .dash{color:#fff;opacity:.45}.gbh .big.tbd{color:#c9d6ea}
+.gbh .brel{color:var(--hero-accent)}.gbh .bper,.gbh .sosc{color:#c9d6ea}
+.gbh .bper.lv{color:#ff8a80}
+.gbh .bst{margin-top:10px;justify-content:center}
+.gbh .chip.played{background:#fff;color:var(--hero)}
+.gbh .chip.up,.gbh .chip.off{background:rgba(255,255,255,.14);color:#fff}
+.gbb{position:relative;text-align:left;padding:14px 16px 12px}
+.gbb .nw{margin:0 0 4px;padding-right:48px}
+.gbb .nar{margin-top:2px;padding-right:48px;font-size:13px;color:var(--muted)}
+.gbb .nar b{display:block;color:var(--ink);font-weight:600;font-size:15px}
+.gbb .nmb{top:12px;right:12px}
+.gbb .blinks{margin-top:10px;padding:8px 0 0}
 .blinks a{color:var(--muted)}
 @media(max-width:480px){.bvs .bmid{width:96px}.bvs .big{font-size:40px;gap:6px}.bvs .big.tm{font-size:30px}.bvs .side b{font-size:15px}}
 /* the team number on its logo (Canadiennes 1, Canadiennes 2…): a small navy disc on its lower right corner, sized from the logo (--s) */
@@ -1409,14 +1424,14 @@ function gameView(n){
   const days=Math.round((Date.parse(dkey(g.start))-Date.parse(tk))/864e5);
   const mid=sc||lv?`<div class="big">${lose('away')?`<span class="l">${g.score.away}</span>`:g.score.away}<span class="dash">–</span>${lose('home')?`<span class="l">${g.score.home}</span>`:g.score.home}</div>${lv&&livePer(g)?`<div class="bper lv">${esc(PERLAB[LANG][livePer(g)]||'')}</div>`:''}${lv&&g.live&&g.live.lastEventAt?`<div class="bper">${t().lastEv} ${esc(g.live.lastEventAt)}</div>`:''}`
     :g.status==='scheduled'?`<div class="big tm">${tm(g.start)}</div>${days>=0?`<div class="brel">${esc(t().relD(days))}</div>`:''}`:`<div class="big tbd">${t().vs}</div>`;
-  const ICAL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+
   const IPIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-7.5 7-13a7 7 0 1 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg>';
   const d0=dd(g.start),links=[spUrl(g)?`<a href="${spUrl(g)}" target="_blank" rel="noopener">${t().openSp}</a>`:'',g.sheet?`<a href="${esc(g.sheet)}" target="_blank" rel="noopener">${t().openSheet}</a>`:''].filter(Boolean);
   return `<a class="back" href="#schedule">${t().backSched}</a>
-  <div class="card gboard"><div class="btop"><span class="meta">${stage} · ${t().gameWord} ${g.n}</span><span class="bst">${status}</span></div>
-   <div class="bvs">${side('away')}<div class="bmid">${mid}</div>${side('home')}</div>
-   <div class="bfoot${ar?'':' one'}"><div>${ICAL}<span>${esc(d0.dow.charAt(0).toUpperCase()+d0.dow.slice(1))} ${esc(d0.md)}<small>${tm(g.start)}${t().timeTo}${tm(g.end)}</small></span></div>${ar?`<a href="${mapUrl(ar)}" target="_blank" rel="noopener" title="${esc(t().directions)}">${IPIN}<span><b>${esc(ar.name)}</b><small>${esc(ar.rink)} · ${esc(ar.city)}</small></span></a>`:''}</div>
-   ${links.length?`<div class="blinks">${links.join('')}</div>`:''}</div>
+  <div class="card gboard"><div class="gbh"><div class="btop"><span class="meta">${stage} · ${t().gameWord} ${g.n}</span></div>
+   <div class="bvs">${side('away')}<div class="bmid">${mid}<span class="bst">${status}</span></div>${side('home')}</div></div>
+   <div class="gbb"><div class="nw">${esc(d0.dow)} ${esc(d0.md)} <span>· ${tm(g.start)}</span></div>${ar?`<div class="nar"><b>${esc(ar.name)}</b>${esc([ar.rink,ar.city].filter(Boolean).join(' · '))}</div><a class="nmb" href="${mapUrl(ar)}" target="_blank" rel="noopener" title="${esc(t().directions)}" aria-label="${esc(t().directions)} : ${esc(ar.name)}">${IPIN}</a>`:''}
+   ${links.length?`<div class="blinks">${links.join('')}</div>`:''}</div></div>
   ${gamePredHTML(g)}${sc||lv?'':watchHTML(g)}${sheet}${goals}${pens}${lus}${gameStaffHTML(g)}
   ${h2h.length?`<h2>${t().h2hT}</h2><div class="card"><ul class="gl">${h2h.map(x=>rowHTML(x,true)).join('')}</ul></div>`:''}
   <div style="display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap">${pv?`<a href="${link(pv)}">← ${t().gameWord} ${pv.n}</a>`:'<span></span>'}${nx?`<a href="${link(nx)}">${t().gameWord} ${nx.n} →</a>`:''}</div>`;
@@ -1625,7 +1640,7 @@ addEventListener('hashchange',()=>route());route();hsTip();
    to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
    page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
    A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
-const BUILD='37916498fd44';
+const BUILD='43a590199f03';
 let lastCheck=0;
 async function checkBuild(){
   if(Date.now()-lastCheck<30000)return;

@@ -623,7 +623,7 @@ dialog.legal .x:hover{background:var(--violet-soft);color:var(--ink)}
     <div class="sub" id="sub"></div>
   </div>
 </div></div>
-<div class="hbar"><div class="wrap"><a id="bk" class="bk" hidden>← LQHF</a><button id="menu" type="button" class="mnb" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="menuL"></span></button><div class="menu" id="menuP" hidden></div><label class="sb" id="srch"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="gsq" type="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" id="gsc" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></label><div class="gsr" id="gsr" hidden></div></div></div>
+<div class="hbar"><div class="wrap"><a id="bk" class="bk">← LQHF</a><button id="menu" type="button" class="mnb" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="menuL"></span></button><div class="menu" id="menuP" hidden></div><label class="sb" id="srch"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="gsq" type="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" id="gsc" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></label><div class="gsr" id="gsr" hidden></div></div></div>
 <nav><div class="wrap" id="tabs"></div><div class="myp" id="mytP" hidden></div></nav>
 <dialog class="legal" id="legal"><form method="dialog"><button class="x" id="legalX">×</button></form><div id="legalT"></div></dialog>
 <div class="wrap"><main id="view"></main><div class="foot" id="foot"></div></div>
@@ -652,16 +652,14 @@ const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 /* followed teams and language handed over by the link of another of our sites (?fav=id1,id2&lang=fr: the LQHF
    dashboard and the tournament sites pass theirs), so that every site follows the same teams in the same language;
    then the parameters leave the address, so that a shared link does not pass them on */
-{const q=new URLSearchParams(location.search),l=q.get('lang');if(q.get('from')==='lqhf')try{sessionStorage.setItem('from-lqhf','1')}catch(e){}
- if(q.has('fav')||l||q.has('from')){if(q.has('fav'))LS.set(BR.store+'-fav',q.get('fav')||null);
+{const q=new URLSearchParams(location.search),l=q.get('lang'); if(q.has('fav')||l||q.has('from')){if(q.has('fav'))LS.set(BR.store+'-fav',q.get('fav')||null);
   if(l==='fr'||l==='en')LS.set(BR.store+'-lang',l);q.delete('fav');q.delete('lang');q.delete('from');
   try{history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}catch(e){}}}
 /* a link to another of our sites, with the followed teams (as stored: the other site keeps those it knows) and the
    language, so that the other site opens in the same language */
-/* a visit that came from the LQHF dashboard (its links say from=lqhf): a "← LQHF" link back to it, in the same window
-   (and so in the same home-screen app, full screen on an iPhone) */
+/* the "← LQHF" link back to the dashboard, always shown, in the same window (and so in the same home-screen app, full
+   screen on an iPhone) */
 const DASHU='https://morellusion.github.io/lqhf-dashboard/';
-const fromLqhf=()=>{try{return sessionStorage.getItem('from-lqhf')==='1'}catch(e){return false}};
 const favLink=u=>{const f=LS.get(BR.store+'-fav'),i=u.indexOf('#'),b=i<0?u:u.slice(0,i),h=i<0?'':u.slice(i),q=[...(f?['fav='+encodeURIComponent(f).replace(/%2C/g,',')]:[]),'lang='+LANG];return b+(b.includes('?')?'&':'?')+q.join('&')+h};
 const FAVS=()=>(LS.get(BR.store+'-fav')||'').split(',').filter(k=>k&&ALL.cats.some(c=>c.teams[k]));
 let CATKEY='';try{CATKEY=new URLSearchParams(location.search||'').get('c')||''}catch(e){}
@@ -1455,7 +1453,7 @@ function rulesView(){
 function notFound(){return `<div class="card empty"><b>${t().notFound}</b><a href="#overview">${t().backOv}</a></div>`}
 /* ---------- render ---------- */
 function chrome(){
-  {const b=$('bk');b.hidden=!fromLqhf();if(!b.hidden){b.href=favLink(DASHU);b.title=t().backDash;b.setAttribute('aria-label',t().backDash)}}
+  {const b=$('bk');b.href=favLink(DASHU);b.title=t().backDash;b.setAttribute('aria-label',t().backDash)}
   document.documentElement.lang=LANG;
   const uo=`<button type="button" class="unoff" data-legal aria-haspopup="dialog">${esc(t().unoff)}</button>`;
   $('eb').innerHTML=esc(t().eyebrow);$('h1b').textContent=t().edition;$('uom').innerHTML=uo;
@@ -1649,7 +1647,7 @@ addEventListener('hashchange',()=>route());route();hsTip();
    to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
    page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
    A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
-const BUILD='5e98aa10e7be';
+const BUILD='1cdd2cb46fb3';
 let lastCheck=0;
 async function checkBuild(){
   if(Date.now()-lastCheck<30000)return;

@@ -454,7 +454,7 @@ ul.rul{margin:0;padding-left:20px;display:grid;gap:6px}
 .tmr2{display:flex;align-items:center;gap:6px}.tmr2 .ts{font:700 18px var(--display);white-space:nowrap}.chev{color:var(--muted);font-size:20px}
 .ck{font:700 10px var(--display);letter-spacing:.08em;text-transform:uppercase;font-style:normal;background:var(--violet-soft);color:var(--violet);padding:1px 5px;border-radius:3px;white-space:nowrap}
 .chip.W{background:var(--good);color:#fff}.chip.L{background:var(--red);color:#fff}.chip.T{background:var(--muted);color:#fff}
-@media(max-width:600px){.th{gap:10px 12px;flex-wrap:nowrap}.th .lg{width:48px;height:48px}.th .lgn{--s:48px!important}.th h2{font-size:22px}
+@media(max-width:600px){.th{gap:10px 12px;flex-wrap:nowrap}.th .lg{width:72px;height:72px}.th .lgn{--s:72px!important}.th h2{font-size:22px}
  .tsub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.tha .ib{width:40px;height:40px}.nw{font-size:26px}.kpi{padding:5px 8px}.kpi b{font-size:19px}}
 .th h2{margin:0}
 .tha{display:flex;gap:6px;align-items:center;flex:none}
@@ -1224,12 +1224,10 @@ function teamView(id){
   const fav=FV.has(id),fl=esc(fav?t().followingL:t().followL);
   const live=list.find(isLive),up=list.filter(g=>!shown(g)&&g.status!=='postponed'&&g.status!=='cancelled'),past=list.filter(g=>shown(g)&&!isLive(g)).reverse();
   const nx=up[0],gd=r.gf-r.ga;
-  const kp=[[`${r.w}-${r.l}-${r.t}`,t().mCols[1]],[r.pts,t().ptsL],[r.gp?t().ordL(rank):'—',DIVS.length>1?divH(dv):t().rankW],[r.gp?(gd>0?'+'+gd:gd):'—',t().mCols[3]]];
   const pr=PR[id],dash=pr&&pr.gp&&D.dash?`${DASH}#/${D.dash}/team/${id}`:'';
   return `<div class="th">${lg(id,72)}<div style="flex:1;min-width:0"><h2>${esc(tn(id))}</h2><div class="muted tsub">${esc(D.label)}${DIVS.length>1&&dv?' · '+esc(divH(dv)):''}</div></div>
   <div class="tha"><button type="button" class="ib fv${fav?' on':''}" data-act="fav" data-v="${id}" aria-pressed="${fav}" aria-label="${fl}" title="${fl}">${STAR_SVG}</button><button type="button" class="ib sh" data-act="share" data-v="${id}" aria-label="${esc(t().shareTeamL)}" title="${esc(t().shareTeamL)}">${SHARE_SVG}</button></div></div>
   ${live?`<h3 style="margin-top:14px">${t().liveT}</h3><div class="card"><ul class="gl">${rowHTML(live,true)}</ul></div>`:nx?nextHero(nx,id):''}
-  <div class="kpis tk">${kp.map(([v,l])=>`<div class="kpi"><b>${esc(String(v))}</b><span>${esc(l)}</span></div>`).join('')}</div>
   ${dash?`<p class="muted tdl">${t().seasonL} <a href="${favLink(dash)}" target="_blank" rel="noopener">${t().dashL} ↗</a></p>`:''}
   <h2>${t().upcoming} <small>${t().games(up.length)}</small></h2>${tList(up,id)}
   <h2>${t().resultsW} <small>${t().games(past.length)}</small></h2>${tList(past,id)}
@@ -1474,7 +1472,7 @@ addEventListener('hashchange',()=>route());route();hsTip();
    to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
    page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
    A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
-const BUILD='2b64709718b8';
+const BUILD='fe6b7b701548';
 let lastCheck=0;
 async function checkBuild(){
   if(Date.now()-lastCheck<30000)return;

@@ -290,7 +290,7 @@ details.pd[open]>summary .tl>span::before{content:'▾'}
  .tools button{height:24px;padding:0 7px;font-size:11px}
  .tools #shr{padding:0 6px}
  .mast .eyebrow,.mast .sub,.mast h1 .h1a{display:none}
- .ebm{display:block;grid-column:2;grid-row:1;align-self:end;font:600 10px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--hero-accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .ebm{display:block;grid-column:2;grid-row:1;align-self:end;font:600 12px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--hero-accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .ttl{grid-column:2/4;grid-row:2;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
  .mast h1{font-size:clamp(16px,4.6vw,20px);line-height:1.1;white-space:nowrap}
  .mast h1 .h1b{font-weight:700;font-size:1em;letter-spacing:.02em;margin:0}
@@ -417,13 +417,8 @@ nav .myp a[aria-current="page"]{background:#fbe3f0}
 .mtn{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;padding:10px 14px;border-top:1px solid var(--line);background:var(--violet-soft);color:var(--ink);text-decoration:none;font-size:14.5px}
 .mtn small{width:100%;font:700 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--violet)}
 .mtn small.lv{color:#c62828}
-/* "My teams": the next game's box holds a round pin button at its top left (directions to the arena) and, beside it,
-   the link to the game: when, where, against whom */
-.mtnx{margin-top:auto;display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-top:1px solid var(--line);background:var(--violet-soft)}
-.mtnx .mtn{flex:1;min-width:0;margin:0;padding:0;border:0;background:none}
-.mtp{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--violet)}
-.mtp:hover{border-color:var(--violet)}.mtp svg{width:18px;height:18px}
-.mtar{width:100%;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* "My teams": each team, its header then the next-game card of its page */
+.mtb{display:flex;flex-direction:column;min-width:0}.mtb .mth{padding:4px 2px 8px}.mtb .nxt,.mtb>.card{margin-top:0}
 .mine2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 20px}
 .gr .t small.ck{font:700 11px var(--display);letter-spacing:.08em;color:var(--violet)}
 .gr.fv{box-shadow:inset 4px 0 0 #e46fb0}
@@ -1227,13 +1222,14 @@ function fillPlayers(){
    then the games to come and the results, one line per game (the opponent, home or away, the arena; the result on the
    right), and the roster. A team that plays in the LQHF links to its page on the season dashboard. */
 const DASH='https://morellusion.github.io/lqhf-dashboard/';
-function nextHero(g,id){
-  const home=g.home===id,o=slotName(g,home?'away':'home'),ar=AR[g.arena],d0=dd(g.start);
+function nextHero(g,id,c=D){
+  /* c: the game's category (the "My teams" view shows every category's) */
+  const home=g.home===id,ok=home?g.away:g.home,o=c===D?slotName(g,home?'away':'home'):{id:ok,name:ok?c.teams[ok]:t().tbd,ph:!ok},ar=c.arenas[g.arena],d0=dd(g.start);
   const td=new Date(),tk=`${td.getFullYear()}-${String(td.getMonth()+1).padStart(2,'0')}-${String(td.getDate()).padStart(2,'0')}`;
   const days=Math.round((Date.parse(dkey(g.start))-Date.parse(tk))/864e5);
-  return `<section class="card nxt" data-go="${link(g)}" role="link" tabindex="0" aria-label="${esc(t().gameDetL)}"><div class="nk">${t().nextGame} · <b>${esc(t().relD(days))}</b>${isKO(g)?` · ${esc(stageLab(g))}`:''}</div>
+  return `<section class="card nxt" data-go="${c===D?link(g):catHref(c,'game-'+g.n)}" role="link" tabindex="0" aria-label="${esc(t().gameDetL)}"><div class="nk">${t().nextGame} · <b>${esc(t().relD(days))}</b>${c===D&&isKO(g)?` · ${esc(stageLab(g))}`:''}</div>
    <div class="nw">${esc(d0.dow)} ${esc(d0.md)} <span>· ${tm(g.start)}</span></div>
-   <div class="nopp">${home?t().vsLong:t().atLong} ${o.id?lg(o.id,28):''}<b${o.ph?' class="ph"':''}>${esc(o.name)}</b></div>
+   <div class="nopp">${home?t().vsLong:t().atLong} ${o.id?(c===D?lg(o.id,28):lgC(c,o.id,28)):''}<b${o.ph?' class="ph"':''}>${esc(o.name)}</b></div>
    ${ar?`<div class="nar">${esc(ar.name)}${ar.rink?' · '+esc(ar.rink):''}${ar.city?', '+esc(ar.city):''}</div><a class="nmb" href="${mapUrl(ar)}" target="_blank" rel="noopener" title="${esc(t().directions)}" aria-label="${esc(t().directions)} : ${esc(ar.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-7.5 7-13a7 7 0 1 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg></a>`:''}
    </section>`;
 }
@@ -1425,11 +1421,11 @@ function mineView(){
   ks.forEach(k=>{const c=catOf(k);c.games.filter(g=>g.home===k||g.away===k).forEach(g=>{const id=c.key+g.n;if(seen.has(id))return;seen.add(id);
     const x={c,g};if(g.status==='live')live.push(x);else if(played(g))rec.push(x);else if(g.status==='scheduled'&&+new Date(g.end)>now)up.push(x)})});
   const by=(a,b)=>a.g.start.localeCompare(b.g.start);live.sort(by);up.sort(by);rec.sort((a,b)=>-by(a,b));
+  /* each team: its header, then the same next-game card as on its page (or its game in progress) */
   const card=k=>{const c=catOf(k),s=catStand(c,k),gs=c.games.filter(g=>g.home===k||g.away===k).sort((a,b)=>a.start.localeCompare(b.start));
-    const g=gs.find(x=>x.status==='live')||gs.find(x=>x.status==='scheduled'&&+new Date(x.end)>now),o=g&&(g.home===k?g.away:g.home),on=g&&g.status==='live',d=g&&dd(g.start);
-    const oname=o?c.teams[o]:g&&c===D?slotName(g,g.home===k?'away':'home').name:t().tbd;
-    return `<div class="card mtc"><a class="mth" href="${catHref(c,'team-'+k)}">${lgC(c,k,48)}<span><b>${esc(c.teams[k])}</b><small>${esc(c.label)}${s.gp?` · ${t().rankL(s.rk)}`:''}</small></span></a>
-     ${g?`<div class="mtnx">${(a=>a?`<a class="mtp" href="${mapUrl(a)}" target="_blank" rel="noopener" title="${esc(t().directions)}" aria-label="${esc(t().directions)} : ${esc(a.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-7.5 7-13a7 7 0 1 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg></a>`:'')(c.arenas[g.arena])}<a class="mtn" href="${catHref(c,'game-'+g.n)}"><small${on?' class="lv"':''}>${on?esc(t().status.live):t().nextGame}</small><span>${esc(d.dow.charAt(0).toUpperCase()+d.dow.slice(1))} ${esc(d.md)} · ${tm(g.start)}</span>${c.arenas[g.arena]?`<span class="mtar">${esc(c.arenas[g.arena].name)}${c.arenas[g.arena].city?', '+esc(c.arenas[g.arena].city):''}</span>`:''}<span class="tl">${t().vs} ${o?lgC(c,o,20):''}<span>${esc(oname)}</span></span></a></div>`:''}</div>`};
+    const lv=gs.find(x=>x.status==='live'),g=gs.find(x=>x.status==='scheduled'&&+new Date(x.end)>now);
+    return `<div class="mtb"><a class="mth" href="${catHref(c,'team-'+k)}">${lgC(c,k,48)}<span><b>${esc(c.teams[k])}</b><small>${esc(c.label)}${s.gp?` · ${t().rankL(s.rk)}`:''}</small></span></a>
+     ${lv?`<div class="card"><ul class="gl">${mRow(c,lv)}</ul></div>`:g?nextHero(g,k,c):''}</div>`};
   return `<h2>${t().myTeams}</h2><div class="mtg">${ks.map(card).join('')}</div>
   ${live.length?`<h2>${t().liveT}</h2>${mList(live)}`:''}
   <div class="mine2"><div><h2>${t().nextT}</h2>${mList(up.slice(0,12))}</div><div><h2>${t().recentT}</h2>${mList(rec.slice(0,12))}</div></div>`;
@@ -1504,15 +1500,17 @@ function hsTip(){
 }
 /* opening the site (no page in the address) with a followed team in this category: straight to its page */
 {const fs=FAVS(),f=fs.find(k=>T[k]);if(!location.hash&&(fs.length>1||f))history.replaceState(null,'',location.pathname+location.search+(fs.length>1?'#mine':'#team-'+f))}
-document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('[data-go]');if(c&&!e.target.closest('a,button,[data-tip]'))location.hash=c.dataset.go.replace(/^.*#/,'')});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('[data-go]'))location.hash=e.target.dataset.go.replace(/^.*#/,'')});
+document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('[data-go]');if(c&&!e.target.closest('a,button,[data-tip]'))goTo(c.dataset.go)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('[data-go]'))goTo(e.target.dataset.go)});
+/* a card's link: a page of this category (#…), or of another one (?c=…#…: its own page load) */
+function goTo(u){if(u.includes('?'))location.href=u;else location.hash=u.replace(/^.*#/,'')}
 addEventListener('hashchange',()=>route());route();hsTip();
 /* Newer build check (as on the LQHF dashboard). Opened from the iPhone home screen, the page is resumed as it was, maybe
    hours old (the morning's scores), and GitHub Pages lets browsers keep it 10 minutes. So each time the page comes back
    to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
    page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
    A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
-const BUILD='07eca187dfb0';
+const BUILD='6eea115283c4';
 let lastCheck=0;
 async function checkBuild(){
   if(Date.now()-lastCheck<30000)return;

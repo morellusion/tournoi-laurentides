@@ -429,10 +429,16 @@ tr.fv td:first-child{box-shadow:inset 4px 0 0 #e46fb0}
 ul.rul{margin:0;padding-left:20px;display:grid;gap:6px}
 /* team page, as on the LQHF dashboard: the next game, four figures, compact game lists */
 .nxt{margin-top:14px;padding:14px 16px;border-top:4px solid #e46fb0}
+.nxt{position:relative}
+/* the next game's arena: its name in small grey text, and a round pin button at the top right for the directions */
+.nar{margin-top:6px;color:var(--muted);font-size:13px;padding-right:4px}
+.nmb{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--violet)}
+.nmb:hover{border-color:var(--violet)}.nmb svg{width:20px;height:20px}
+.nxt .nk{padding-right:48px}
+
 .nk{font:700 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.nk b{color:#c2407f}
 .nw{font:700 30px/1.1 var(--display);text-transform:uppercase;margin:2px 0 6px}.nw span{color:var(--violet)}
 .nopp{display:flex;align-items:center;gap:8px;color:var(--muted)}.nopp b{font-size:17px;color:var(--ink);text-transform:uppercase;font-family:var(--display);font-weight:600}.nopp b.ph{color:var(--muted)}
-.nmap{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 2px;padding:9px 11px;background:var(--violet-soft);border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px}.nmap b{color:var(--violet);white-space:nowrap;font-weight:600}
 .nxt[data-go]{cursor:pointer}.nxt[data-go]:hover{border-color:var(--violet)}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:12px}
 .kpi{background:var(--surface);padding:7px 10px}
@@ -1188,7 +1194,7 @@ function nextHero(g,id){
   return `<section class="card nxt" data-go="${link(g)}" role="link" tabindex="0" aria-label="${esc(t().gameDetL)}"><div class="nk">${t().nextGame} · <b>${esc(t().relD(days))}</b>${isKO(g)?` · ${esc(stageLab(g))}`:''}</div>
    <div class="nw">${esc(d0.dow)} ${esc(d0.md)} <span>· ${tm(g.start)}</span></div>
    <div class="nopp">${home?t().vsLong:t().atLong} ${o.id?lg(o.id,28):''}<b${o.ph?' class="ph"':''}>${esc(o.name)}</b></div>
-   ${ar?`<a class="nmap" href="${mapUrl(ar)}" target="_blank" rel="noopener"><span>📍 ${esc(ar.name)}${ar.rink?' · '+esc(ar.rink):''}${ar.city?', '+esc(ar.city):''}</span><b>${t().directions} ↗</b></a>`:''}
+   ${ar?`<div class="nar">${esc(ar.name)}${ar.rink?' · '+esc(ar.rink):''}${ar.city?', '+esc(ar.city):''}</div><a class="nmb" href="${mapUrl(ar)}" target="_blank" rel="noopener" title="${esc(t().directions)}" aria-label="${esc(t().directions)} : ${esc(ar.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-7.5 7-13a7 7 0 1 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg></a>`:''}
    </section>`;
 }
 function tList(list,id){
@@ -1468,7 +1474,7 @@ addEventListener('hashchange',()=>route());route();hsTip();
    to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
    page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
    A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
-const BUILD='94f3bc7ca52a';
+const BUILD='5d250efea676';
 let lastCheck=0;
 async function checkBuild(){
   if(Date.now()-lastCheck<30000)return;

@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#1d2c63">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: masthead with the tournament crest in a ring, two stripes under it (--s1, --s2: the colors of the crest, from the site's config.json),
    sticky tab bar, then one view at a time (overview, schedule, stats, team, game). Made from the Laval tournament page:
@@ -20,7 +20,7 @@
   --bg:#f2f5fa; --surface:#ffffff; --ink:#111a2e; --muted:#566178; --line:#d6dde9;
   --violet:#0061aa; --violet-soft:#e3eef8; --silver:#c5cfdd; --good:#1d7a4d; --warn:#a85d00; --red:#d32f2f;
   --hero:#1c1a55; --hero-ink:#ffffff; --hero-accent:#8cc8f2; --plate:#ffffff;
-  --display:'Oswald','Arial Narrow',sans-serif; --body:'Nunito Sans',system-ui,sans-serif;
+  --display:'Barlow Condensed','Arial Narrow',sans-serif; --body:'Barlow',system-ui,sans-serif; /* the LQHF dashboard's fonts */
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--surface:#141b2e;--ink:#e8edf6;--muted:#97a3ba;--line:#26304a;--violet:#5fb0ec;--violet-soft:#172843;--silver:#4f5b73;--good:#4cc48a;--warn:#f0a548;--red:#ef5350;--hero:#16143f;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0b1020;--surface:#141b2e;--ink:#e8edf6;--muted:#97a3ba;--line:#26304a;--violet:#5fb0ec;--violet-soft:#172843;--silver:#4f5b73;--good:#4cc48a;--warn:#f0a548;--red:#ef5350;--hero:#16143f;color-scheme:dark}
@@ -39,7 +39,7 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(
 .plate{background:#fff;padding:5px;border-radius:50%;flex:none;box-shadow:0 0 0 4px var(--s1),0 0 0 8px #fff,0 0 0 12px var(--s2)}
 .plate img{display:block;height:104px;width:104px;object-fit:contain;border-radius:50%}
 /* phones: the crest smaller, beside the title */
-.mast h1{margin:0;font-size:clamp(28px,5vw,50px);line-height:1.1;text-wrap:balance;font-weight:700;letter-spacing:.01em}
+.mast h1{margin:0;font-size:clamp(28px,5vw,50px);line-height:1.05;text-wrap:balance;font-weight:800;font-style:italic;letter-spacing:.01em}
 .ebm,#uom{display:none}
 .mast h1 .h1b{display:block;font-weight:400;letter-spacing:.08em;font-size:.82em;margin-top:2px}
 .mast .eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
@@ -57,7 +57,7 @@ nav a{font:700 17px var(--display);font-style:normal;text-transform:uppercase;le
 nav a[aria-current="page"]{color:var(--ink);border-color:var(--violet)}
 nav a:hover{color:var(--ink)}
 main{padding-top:28px}
-h2{font:700 28px var(--display);text-transform:uppercase;margin:36px 0 12px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+h2{font:800 italic 26px/1.1 var(--display);text-transform:uppercase;margin:36px 0 12px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 h2:first-child{margin-top:0}
 h2 small{font:500 14px var(--body);text-transform:none;font-style:normal;color:var(--muted)}
 h3{font:700 16px var(--display);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 8px}
@@ -94,7 +94,7 @@ h3{font:700 16px var(--display);text-transform:uppercase;letter-spacing:.1em;col
 .gr .tm{min-width:0}
 .gr .tm div{display:flex;justify-content:space-between;gap:10px;font-weight:600;overflow-wrap:anywhere}
 .gr .tm div.ph{color:var(--muted);font-weight:500}
-.gr .tm .sc{font:700 20px var(--display);font-variant-numeric:tabular-nums}
+.gr .tm .sc{font:800 italic 20px var(--display);font-variant-numeric:tabular-nums}
 .gr .tm .win{color:var(--violet)}
 .chip{font:700 11px var(--display);letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;background:var(--violet-soft);color:var(--muted);border-radius:2px;white-space:nowrap}
 .chip.played{background:var(--violet);color:var(--surface)}
@@ -362,7 +362,7 @@ td.wl{white-space:normal}
 .bvs .side.lose b{color:var(--muted)}
 .bvs a.side:hover b{color:var(--violet)}
 .bvs .bmid{display:flex;flex-direction:column;align-items:center;padding-top:6px;width:120px}
-.bvs .big{font:700 48px/1 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap;display:flex;gap:10px;align-items:center}
+.bvs .big{font:800 italic 48px/1 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap;display:flex;gap:10px;align-items:center}
 .bvs .big .l{color:var(--muted);opacity:.6}
 .bvs .big .dash{font-size:28px;color:var(--muted)}
 .bvs .big.tm{font-size:38px}
@@ -434,7 +434,7 @@ nav .myp a[aria-current="page"]{background:#fbe3f0}
 .tcard{padding:0;overflow:hidden;margin-top:8px}
 .tchd,.th.tchd{display:flex;align-items:center;gap:14px;margin:0;padding:14px 16px;background:var(--hero);color:#fff;text-decoration:none;flex-wrap:nowrap}
 .tchd h2,.tchd .tcnm{margin:0;color:#fff}
-.tchd .tcnm{display:block;font:700 19px/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.tchd .tcnm{display:block;font:800 italic 19px/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em}
 .tchd .tsub{display:block;color:#c9d6ea;margin-top:2px}
 .tchd img.lg{background:#fff;border-radius:10px;padding:3px}
 .tchd .ib{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
@@ -475,7 +475,7 @@ ul.rul{margin:0;padding-left:20px;display:grid;gap:6px}
 .nxt .nk{padding-right:48px}
 
 .nk{font:700 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.nk b{color:#c2407f}
-.nw{font:700 30px/1.1 var(--display);text-transform:uppercase;margin:2px 0 6px}.nw span{color:var(--violet)}
+.nw{font:800 italic 30px/1.1 var(--display);text-transform:uppercase;margin:2px 0 6px}.nw span{color:var(--violet)}
 .nopp{display:flex;align-items:center;gap:8px;color:var(--muted)}.nopp b{font-size:17px;color:var(--ink);text-transform:uppercase;font-family:var(--display);font-weight:600}.nopp b.ph{color:var(--muted)}
 .nxt[data-go]{cursor:pointer}.nxt[data-go]:hover{border-color:var(--violet)}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:12px}
@@ -491,7 +491,7 @@ ul.rul{margin:0;padding-left:20px;display:grid;gap:6px}
 .tmd b{display:block;font:700 15px var(--display)}.tmd span{font-size:12px;color:var(--muted)}
 .tmo{min-width:0}.tmo>div{display:flex;align-items:center;gap:6px;font-size:13px}.tmo>div b{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.tmo b.ph{color:var(--muted);font-weight:500}
 .tmo small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tmr2{display:flex;align-items:center;gap:6px}.tmr2 .ts{font:700 18px var(--display);white-space:nowrap}.chev{color:var(--muted);font-size:20px}
+.tmr2{display:flex;align-items:center;gap:6px}.tmr2 .ts{font:800 italic 18px var(--display);white-space:nowrap}.chev{color:var(--muted);font-size:20px}
 .ck{font:700 10px var(--display);letter-spacing:.08em;text-transform:uppercase;font-style:normal;background:var(--violet-soft);color:var(--violet);padding:1px 5px;border-radius:3px;white-space:nowrap}
 .chip.W{background:var(--good);color:#fff}.chip.L{background:var(--red);color:#fff}.chip.T{background:var(--muted);color:#fff}
 @media(max-width:600px){.th{gap:10px 12px;flex-wrap:nowrap}.th .lg{width:72px;height:72px}.th .lgn{--s:72px!important}.th h2{font-size:22px}
@@ -533,7 +533,7 @@ dialog.legal .x:hover{background:var(--violet-soft);color:var(--ink)}
 .hbar button{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 13px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--hero);cursor:pointer;box-shadow:0 1px 2px rgba(20,18,51,.06)}
 .hbar button:hover{border-color:var(--violet)}
 .hbar button svg{width:18px;height:18px;flex:none}
-.hbar .mnb{flex:none;white-space:nowrap;font:700 18px var(--display);letter-spacing:.04em;text-transform:uppercase}
+.hbar .mnb{flex:none;white-space:nowrap;font:800 italic 17px var(--display);letter-spacing:.03em;text-transform:uppercase}
 .hbar .mnb svg{color:var(--violet)}
 .hbar .mnb.on{background:var(--hero);border-color:var(--hero);color:#fff}.hbar .mnb.on svg{color:#fff}
 .hbar .sb{flex:0 1 340px;min-width:0;position:relative;display:flex;align-items:center;gap:8px;height:38px;padding:0 6px 0 13px;border:1px solid var(--line);border-radius:99px;background:var(--surface);box-shadow:0 1px 2px rgba(20,18,51,.06);cursor:text}
@@ -558,7 +558,7 @@ dialog.legal .x:hover{background:var(--violet-soft);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.mlv i{animation:none}}
 #menu{position:relative}#menu.lvd:after{content:"";position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:#c62828;box-shadow:0 0 0 2px var(--surface)}
 .menu a{display:flex;flex-direction:column;padding:9px 12px;border-radius:8px;color:inherit;text-decoration:none}
-.menu a b{font:700 19px var(--display);text-transform:uppercase;letter-spacing:.04em}
+.menu a b{font:800 italic 18px var(--display);text-transform:uppercase;letter-spacing:.03em}
 .menu a b i{font-style:normal;color:#e46fb0;margin-left:6px}
 .menu a small{color:var(--muted);font-size:12px}
 .menu a:hover{background:var(--violet-soft)}
@@ -1553,7 +1553,7 @@ addEventListener('hashchange',()=>route());route();hsTip();
    to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
    page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
    A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
-const BUILD='e262b81c2fcd';
+const BUILD='4b102a0e10c4';
 let lastCheck=0;
 async function checkBuild(){
   if(Date.now()-lastCheck<30000)return;

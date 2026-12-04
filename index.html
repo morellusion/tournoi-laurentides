@@ -727,7 +727,7 @@ en:{
  noScoring:'Scoring not published',scoreNoDet:'The final score is in; goal details have not been posted.',noGoals:'No goals yet',goalsLater:'Goal scorers and assists appear after the game.',
  assists:'Assists: ',unassisted:'Unassisted',noPens:'No penalties posted',noPensYet:'No penalties yet',penTip:'',
  lineupNo:'Lineup not posted yet.',
- sheet:'Scoresheet',openSheet:'Scoresheet (PDF) ↗',openSp:'Tournament schedule and results on Spordle ↗',lastEv:'last event at',
+ sheet:'Scoresheet',openSheet:'Scoresheet (PDF) ↗',openSp:g=>g.sp?'This game on Spordle (LQHF) ↗':'Tournament schedule and results on Spordle ↗',lastEv:'last event at',
  stripTitle:'Game timeline',
  pred:'Predictions',predSub:'Initial forecast, then recalculated after every result',
  predInit:'Initial prediction',predFrozen:d=>'frozen when the first game started, with every result from before the tournament',predUntil:d=>'the same as the live forecast until the first game starts, then frozen',
@@ -817,7 +817,7 @@ fr:{
  noScoring:'Détails des buts non publiés',scoreNoDet:'Le pointage final est connu, mais les détails des buts n’ont pas été publiés.',noGoals:'Aucun but pour l’instant',goalsLater:'Les marqueuses et les passes s’affichent après le match.',
  assists:'Passes : ',unassisted:'Sans passe',noPens:'Aucune punition publiée',noPensYet:'Aucune punition pour l’instant',penTip:'',
  lineupNo:'Alignement pas encore publié.',
- sheet:'Feuille de pointage',openSheet:'Feuille de pointage (PDF) ↗',openSp:'Horaire et résultats du tournoi sur Spordle ↗',lastEv:'dernier événement à',
+ sheet:'Feuille de pointage',openSheet:'Feuille de pointage (PDF) ↗',openSp:g=>g.sp?'Ce match sur Spordle (LQHF) ↗':'Horaire et résultats du tournoi sur Spordle ↗',lastEv:'dernier événement à',
  stripTitle:'Fil des matchs',
  pred:'Prédictions',predSub:'Prévision initiale, puis recalculée après chaque résultat',
  predInit:'Prédiction initiale',predFrozen:d=>'figée au début du premier match, avec tous les résultats d’avant le tournoi',predUntil:d=>'identique à la prévision en direct jusqu’au premier match, puis figée',
@@ -978,7 +978,9 @@ async function sharePage(text,hash,cat){
 }
 const link=g=>'#game-'+g.n;
 /* the tournament's page on Spordle (schedule, results and standings) */
-const spUrl=g=>ALL.spordleUrl||'';
+/* the game on the LQHF portal (lqhf.ca, a Spordle page): it opens any Spordle game by its id, as on the LQHF dashboard;
+   the tournament's schedule on Spordle when the game has no id */
+const spUrl=g=>g.sp?`https://www.lqhf.ca/${LANG==='en'?'en':'fr'}/schedule/${g.sp}`:ALL.spordleUrl||'';
 function standings(dv){
   const R={};D.order.filter(id=>inDiv(id,dv)).forEach(id=>R[id]={id,gp:0,w:0,l:0,t:0,gf:0,ga:0,pts:0,pim:0});
   pool.filter(g=>played(g)&&R[g.home]&&R[g.away]).forEach(g=>{
@@ -1427,7 +1429,7 @@ function gameView(n){
     :g.status==='scheduled'?`<div class="big tm">${tm(g.start)}</div>${days>=0?`<div class="brel">${esc(t().relD(days))}</div>`:''}`:`<div class="big tbd">${t().vs}</div>`;
 
   const IPIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-7.5 7-13a7 7 0 1 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg>';
-  const d0=dd(g.start),links=[spUrl(g)?`<a href="${spUrl(g)}" target="_blank" rel="noopener">${t().openSp}</a>`:'',g.sheet?`<a href="${esc(g.sheet)}" target="_blank" rel="noopener">${t().openSheet}</a>`:''].filter(Boolean);
+  const d0=dd(g.start),links=[spUrl(g)?`<a href="${spUrl(g)}" target="_blank" rel="noopener">${t().openSp(g)}</a>`:'',g.sheet?`<a href="${esc(g.sheet)}" target="_blank" rel="noopener">${t().openSheet}</a>`:''].filter(Boolean);
   return `<a class="back" href="#schedule">${t().backSched}</a>
   <div class="card gboard"><div class="gbh"><div class="btop"><span class="meta">${stage} · ${t().gameWord} ${g.n}</span></div>
    <div class="bvs">${side('away')}<div class="bmid">${mid}<span class="bst">${status}</span></div>${side('home')}</div></div>
@@ -1641,7 +1643,7 @@ addEventListener('hashchange',()=>route());route();hsTip();
    to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
    page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
    A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
-const BUILD='4f889c31a2d2';
+const BUILD='7d5852f88b2a';
 let lastCheck=0;
 async function checkBuild(){
   if(Date.now()-lastCheck<30000)return;

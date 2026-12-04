@@ -1515,7 +1515,10 @@ function hsTip(){
   el.innerHTML=`<img src="icons/apple-touch-icon.png" alt=""><p>${t().hsTip(SHARE_SVG,HS_IPAD)}</p><button type="button" aria-label="${t().hsClose}">×</button>`;
 }
 /* opening the site (no page in the address) with a followed team in this category: straight to its page */
-{const fs=FAVS(),f=fs.find(k=>T[k]);if(!location.hash&&(fs.length>1||f))history.replaceState(null,'',location.pathname+location.search+(fs.length>1?'#mine':'#team-'+f))}
+/* opening without a page: the followed team(s) while the tournament is on; once it is over (the last day of every
+   category gone), the overview and its bracket */
+{const fs=FAVS(),f=fs.find(k=>T[k]),td=new Date(),tk=`${td.getFullYear()}-${String(td.getMonth()+1).padStart(2,'0')}-${String(td.getDate()).padStart(2,'0')}`,over=ALL.cats.every(c=>c.end<tk);
+ if(!location.hash&&!over&&(fs.length>1||f))history.replaceState(null,'',location.pathname+location.search+(fs.length>1?'#mine':'#team-'+f))}
 document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('[data-go]');if(c&&!e.target.closest('a,button,[data-tip]'))goTo(c.dataset.go)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('[data-go]'))goTo(e.target.dataset.go)});
 /* a card's link: a page of this category (#…), or of another one (?c=…#…: its own page load) */
@@ -1526,7 +1529,7 @@ addEventListener('hashchange',()=>route());route();hsTip();
    to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
    page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
    A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
-const BUILD='4fdc2a54d0e2';
+const BUILD='9fd908875ed2';
 let lastCheck=0;
 async function checkBuild(){
   if(Date.now()-lastCheck<30000)return;

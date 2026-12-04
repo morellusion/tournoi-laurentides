@@ -1150,9 +1150,10 @@ const initRows=()=>{const rows=D.initial&&D.initial.C?D.initial.C:(_pi??=predMod
 const pct=v=>v<.005?'<1%':v>.995?'>99%':Math.round(v*100)+'%';
 /* The odds of one game, as every site shows them: from the ratings before its start (websites/common). */
 const gameOdds=g=>{if(!g.pr)return null;const o=PRED.odds(g.pr[0],g.pr[1],g.pr[2]);return{h:o.w,t:o.t,a:o.l,eh:o.eh,ea:o.ev,sh:o.sh,sa:o.sv}};
-const sg=(v,d=2)=>(v>0?'+':v<0?'−':'')+(LANG==='fr'?Math.abs(v).toFixed(d).replace('.',','):Math.abs(v).toFixed(d));
-const f1=v=>LANG==='fr'?v.toFixed(1).replace('.',','):v.toFixed(1);
-const f2=v=>LANG==='fr'?v.toFixed(2).replace('.',','):v.toFixed(2);
+const sg=(v,d=2)=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d);
+/* decimals with a point, in French too (JP's choice) */
+const f1=v=>v.toFixed(1);
+const f2=v=>v.toFixed(2);
 function leagueInfo(id){
   const r=pri(id),L=t();if(!r.gp)return `<small>${L.noLeague}</small>`;
   const tags=[];if(r.l===0&&r.t===0)tags.push(L.tagWin);if(r.gf/r.gp>=4)tags.push(L.tagAtk);if(r.ga/r.gp<=1.5)tags.push(L.tagDef);if(r.sos>=.4)tags.push(L.tagSos);
@@ -1164,7 +1165,7 @@ function whyHTML(r,M){
   const rem=pool.filter(g=>!played(g)&&(g.home===id||g.away===id)).sort((a,b)=>a.start.localeCompare(b.start));
   const games=rem.length?`<ul>${rem.map(g=>{const home=g.home===id,o=gameOdds(g)||M.odds(g.home,g.away),w=home?o.h:o.a,l=home?o.a:o.h,opp=home?g.away:g.home,d=dd(g.start);
     return `<li><span><a href="${link(g)}">${esc(tn(opp))}</a><br><span class="pm">${d.dow} ${d.md}, ${tm(g.start)}</span></span><span>${L.pwWin} ${Math.round(w*100)}% · ${L.pTie.toLowerCase()} ${Math.round(o.t*100)}% · ${L.pwLoss} ${Math.round(l*100)}%</span></li>`}).join('')}</ul>`:`<p>${L.pwNoGames}</p>`;
-  const nf=v=>LANG==='fr'?String(v).replace('.',','):v;
+  const nf=v=>v;
   return `<div class="pwhy"><h4>${L.pwRate}</h4><p>${rate}</p><p>${leagueInfo(id)}</p>
   <h4>${L.pwGames}</h4>${games}
   <h4>${L.pwSim}</h4><p>${M.cut==null?L.pwSimTxtA(nf(r.pts.toFixed(1)),nf(r.rk.toFixed(1)),pct(r.semi)):L.pwSimTxt(nf(r.pts.toFixed(1)),nf(r.rk.toFixed(1)),M.cut,pct(r.semi))}</p>
@@ -1643,7 +1644,7 @@ addEventListener('hashchange',()=>route());route();hsTip();
    to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
    page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
    A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
-const BUILD='957c74ad4238';
+const BUILD='e1dbd94ffbfc';
 let lastCheck=0;
 async function checkBuild(){
   if(Date.now()-lastCheck<30000)return;

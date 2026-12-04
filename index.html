@@ -1358,7 +1358,7 @@ function teamView(id,seg){
     <h2>${t().oppT} <small>${t().inTourn}</small></h2>${Object.keys(opp).length?`<div class="card scroll"><table><tr><th>${t().team}</th><th class="n">${t().mCols[1]}</th><th class="n">${tc[1]}</th><th class="n">${tc[2]}</th></tr>${Object.entries(opp).map(([o,e])=>`<tr><td class="team"><a href="#team-${o}" class="tl" style="color:inherit;text-decoration:none">${lg(o,22)}<span>${esc(tn(o))}</span></a></td><td class="n">${e.w}-${e.l}-${e.t}</td><td class="n">${e.gf}</td><td class="n">${e.ga}</td></tr>`).join('')}</table></div>`:`<div class="card empty">${t().noGamesM}</div>`}`;
   }else{
     body=`${up.length?`<h2>${t().upcoming} <small>${t().games(up.length)}</small></h2>${tList(up,id,'up')}`:''}
-    <h2>${t().resultsW} <small>${t().games(past.length)}</small></h2>${tList(past,id,'past')}`;
+    ${past.length?`<h2>${t().resultsW} <small>${t().games(past.length)}</small></h2>${tList(past,id,'past')}`:''}`;
   }
   return head+nav+body;
 }
@@ -1523,7 +1523,7 @@ function mineView(){
      ${lv?`<div class="tclv"><h3>${t().liveT}</h3><ul class="gl">${mRow(c,lv)}</ul></div>`:g?nextHero(g,k,c):''}</section>`};
   return `<div class="mtg">${ks.map(card).join('')}</div>
   ${live.length?`<h2>${t().liveT}</h2>${mList(live)}`:''}
-  <div class="mine2">${up.length?`<div><h2>${t().nextT}</h2>${mList(up.slice(0,12))}</div>`:''}<div><h2>${t().recentT}</h2>${mList(rec.slice(0,12))}</div></div>`;
+  <div class="mine2">${up.length?`<div><h2>${t().nextT}</h2>${mList(up.slice(0,12))}</div>`:''}${rec.length?`<div><h2>${t().recentT}</h2>${mList(rec.slice(0,12))}</div>`:''}</div>`;
 }
 /* the current category first, then the others in their order */
 const CATS=[D,...ALL.cats.filter(c=>c!==D)];
@@ -1609,7 +1609,7 @@ addEventListener('hashchange',()=>route());route();hsTip();
    to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
    page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
    A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
-const BUILD='302907a58715';
+const BUILD='3e2e8be9e929';
 let lastCheck=0;
 async function checkBuild(){
   if(Date.now()-lastCheck<30000)return;

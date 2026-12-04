@@ -504,7 +504,7 @@ ul.rul{margin:0;padding-left:20px;display:grid;gap:6px}
 .nxt .nk{padding-right:48px}
 
 .nk{font:700 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.nk b{color:#c2407f}
-.nw{font:800 italic 30px/1.1 var(--display);text-transform:uppercase;margin:2px 0 6px}.nw span{color:var(--violet)}
+.nw{font:800 italic 30px/1.1 var(--display);text-transform:uppercase;margin:2px 0 6px}.nw span{color:var(--violet);text-transform:none}
 .nopp{display:flex;align-items:center;gap:8px;color:var(--muted)}.nopp b{font-size:17px;color:var(--ink);text-transform:uppercase;font-family:var(--display);font-weight:600}.nopp b.ph{color:var(--muted)}
 .nxt[data-go]{cursor:pointer}.nxt[data-go]:hover{border-color:var(--violet)}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:12px}
@@ -885,7 +885,7 @@ const t=()=>S[LANG];
 /* ---------- date and time ---------- */
 const dkey=s=>s.slice(0,10);
 const dd=s=>{const[y,m,d]=dkey(s).split('-').map(Number);return{dow:DOWS[LANG][new Date(y,m-1,d).getDay()],md:LANG==='fr'?d+' '+MONS.fr[m-1]:MONS.en[m-1]+' '+d,y}};
-const hm=(h,m)=>LANG==='fr'?(m?h+' h '+String(m).padStart(2,'0'):h+' h'):(((h%12)||12)+':'+String(m).padStart(2,'0')+' '+(h>=12?'PM':'AM'));
+const hm=(h,m)=>LANG==='fr'?(m?h+'h'+String(m).padStart(2,'0'):h+'h'):(((h%12)||12)+':'+String(m).padStart(2,'0')+' '+(h>=12?'PM':'AM'));
 const tm=s=>hm(+s.slice(11,13),+s.slice(14,16));
 const tmShift=(s,min)=>{let x=+s.slice(11,13)*60+ +s.slice(14,16)+min;x=(x+1440)%1440;return hm(Math.floor(x/60),x%60)};
 /* ---------- data helpers ---------- */
@@ -1640,7 +1640,7 @@ addEventListener('hashchange',()=>route());route();hsTip();
    to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
    page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
    A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
-const BUILD='afba4965d6fc';
+const BUILD='3fa976ed439f';
 let lastCheck=0;
 async function checkBuild(){
   if(Date.now()-lastCheck<30000)return;

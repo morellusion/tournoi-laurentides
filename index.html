@@ -428,7 +428,28 @@ nav .myp a[aria-current="page"]{background:#fbe3f0}
 .mtn small{width:100%;font:700 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--violet)}
 .mtn small.lv{color:#c62828}
 /* "My teams": each team, its header then the next-game card of its page */
-.mtb{display:flex;flex-direction:column;min-width:0}.mtb .mth{padding:4px 2px 8px}.mtb .nxt,.mtb>.card{margin-top:0}
+.mtb{display:flex;flex-direction:column;min-width:0}
+/* "My team" and "My teams": one card per team, its header a dark band (logo, name, division; Follow and Share on the
+   team's page), then its next game (or its game in progress) */
+.tcard{padding:0;overflow:hidden;margin-top:8px}
+.tchd,.th.tchd{display:flex;align-items:center;gap:14px;margin:0;padding:14px 16px;background:var(--hero);color:#fff;text-decoration:none;flex-wrap:nowrap}
+.tchd h2,.tchd .tcnm{margin:0;color:#fff}
+.tchd .tcnm{display:block;font:700 19px/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.tchd .tsub{display:block;color:#c9d6ea;margin-top:2px}
+.tchd img.lg{background:#fff;border-radius:10px;padding:3px}
+.tchd .ib{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+.tchd .ib:hover{border-color:#fff;color:#fff}
+.tchd .ib.fv{color:#f6a8d3;border-color:#e46fb0}.tchd .ib.fv.on{background:#e46fb0;color:#fff}
+
+/* "My teams": the band links to the team's page (logo and name) and holds the Follow and Share buttons */
+.tchl{display:flex;align-items:center;gap:14px;flex:1;min-width:0;color:#fff;text-decoration:none}
+.tchl:hover .tcnm{text-decoration:underline;text-underline-offset:3px}
+.tchd .tha{flex:none;align-self:center}
+a.tchd:hover .tcnm{text-decoration:underline;text-underline-offset:3px}
+.tcard>.nxt{margin:0;border:0;border-radius:0;box-shadow:none}
+@media(max-width:600px){.th.tchd h2{font-size:20px;line-height:1.1}}
+.tcard>.tclv{padding:6px 14px 10px}.tcard>.tclv h3{margin:6px 0}.tcard>.tclv .gl{margin:0}
+.mtb .mth{padding:4px 2px 8px}.mtb .nxt,.mtb>.card{margin-top:0}
 .mine2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 20px}
 .gr .t small.ck{font:700 11px var(--display);letter-spacing:.08em;color:var(--violet)}
 .gr.fv{box-shadow:inset 4px 0 0 #e46fb0}
@@ -897,8 +918,9 @@ function toast(msg){let el=$('toast');if(!el){el=document.createElement('div');e
   el.textContent=msg;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2500)}
 /* share the page on screen (team, game, tab), in its category and language: the system share sheet on phones,
    otherwise the link copied */
-async function sharePage(text){
-  const u=new URL(location.href);u.search='';u.searchParams.set('c',D.key);if(LANG==='en')u.searchParams.set('lang','en');
+/* share a page of the site: this one, or another (hash, category: a team of "My teams") */
+async function sharePage(text,hash,cat){
+  const u=new URL(location.href);u.search='';u.searchParams.set('c',cat||D.key);if(hash)u.hash=hash;if(LANG==='en')u.searchParams.set('lang','en');
   const url=u.href;
   if(navigator.share){try{await navigator.share({title:document.title,text,url})}catch(e){}return}
   try{await navigator.clipboard.writeText(url);toast(t().copied)}catch(e){window.prompt&&window.prompt(t().copyL,url)}
@@ -1277,9 +1299,9 @@ function teamView(id){
   const live=list.find(isLive),up=list.filter(g=>!shown(g)&&g.status!=='postponed'&&g.status!=='cancelled'),past=list.filter(g=>shown(g)&&!isLive(g)).reverse();
   const nx=up[0],gd=r.gf-r.ga;
   const pr=PR[id],dash=pr&&pr.gp&&D.dash?`${DASH}#/${D.dash}/team/${id}`:'';
-  return `<div class="th">${lg(id,72)}<div style="flex:1;min-width:0"><h2>${esc(tn(id))}</h2><div class="muted tsub">${esc(D.label)}${DIVS.length>1&&dv?' · '+esc(divH(dv)):''}</div></div>
+  return `<section class="card tcard"><div class="th tchd">${lg(id,72)}<div style="flex:1;min-width:0"><h2>${esc(tn(id))}</h2><div class="tsub">${esc(D.label)}${DIVS.length>1&&dv?' · '+esc(divH(dv)):''}</div></div>
   <div class="tha"><button type="button" class="ib fv${fav?' on':''}" data-act="fav" data-v="${id}" aria-pressed="${fav}" aria-label="${fl}" title="${fl}">${STAR_SVG}</button><button type="button" class="ib sh" data-act="share" data-v="${id}" aria-label="${esc(t().shareTeamL)}" title="${esc(t().shareTeamL)}">${SHARE_SVG}</button></div></div>
-  ${live?`<h3 style="margin-top:14px">${t().liveT}</h3><div class="card"><ul class="gl">${rowHTML(live,true)}</ul></div>`:nx?nextHero(nx,id):''}
+  ${live?`<div class="tclv"><h3>${t().liveT}</h3><ul class="gl">${rowHTML(live,true)}</ul></div>`:nx?nextHero(nx,id):''}</section>
   ${dash?`<p class="muted tdl">${t().seasonL} <a href="${favLink(dash)}" target="_blank" rel="noopener">${t().dashL} ↗</a></p>`:''}
   <h2>${t().upcoming} <small>${t().games(up.length)}</small></h2>${tList(up,id)}
   <h2>${t().resultsW} <small>${t().games(past.length)}</small></h2>${tList(past,id)}
@@ -1440,8 +1462,10 @@ function mineView(){
   /* each team: its header, then the same next-game card as on its page (or its game in progress) */
   const card=k=>{const c=catOf(k),s=catStand(c,k),gs=c.games.filter(g=>g.home===k||g.away===k).sort((a,b)=>a.start.localeCompare(b.start));
     const lv=gs.find(x=>x.status==='live'),g=gs.find(x=>x.status==='scheduled'&&+new Date(x.end)>now);
-    return `<div class="mtb"><a class="mth" href="${catHref(c,'team-'+k)}">${lgC(c,k,48)}<span><b>${esc(c.teams[k])}</b><small>${esc(c.label)}${s.gp?` · ${t().rankL(s.rk)}`:''}</small></span></a>
-     ${lv?`<div class="card"><ul class="gl">${mRow(c,lv)}</ul></div>`:g?nextHero(g,k,c):''}</div>`};
+    const fav=FV.has(k),fl=esc(fav?t().followingL:t().followL);
+    return `<section class="card tcard"><div class="tchd"><a class="tchl" href="${catHref(c,'team-'+k)}">${lgC(c,k,48)}<span style="min-width:0"><b class="tcnm">${esc(c.teams[k])}</b><span class="tsub">${esc(c.label)}${s.gp?` · ${t().rankL(s.rk)}`:''}</span></span></a>
+     <div class="tha"><button type="button" class="ib fv${fav?' on':''}" data-act="fav" data-v="${k}" aria-pressed="${fav}" aria-label="${fl}" title="${fl}">${STAR_SVG}</button><button type="button" class="ib sh" data-act="share" data-v="${k}" aria-label="${esc(t().shareTeamL)}" title="${esc(t().shareTeamL)}">${SHARE_SVG}</button></div></div>
+     ${lv?`<div class="tclv"><h3>${t().liveT}</h3><ul class="gl">${mRow(c,lv)}</ul></div>`:g?nextHero(g,k,c):''}</section>`};
   return `<h2>${t().myTeams}</h2><div class="mtg">${ks.map(card).join('')}</div>
   ${live.length?`<h2>${t().liveT}</h2>${mList(live)}`:''}
   <div class="mine2"><div><h2>${t().nextT}</h2>${mList(up.slice(0,12))}</div><div><h2>${t().recentT}</h2>${mList(rec.slice(0,12))}</div></div>`;
@@ -1495,7 +1519,7 @@ if(navigator.standalone||matchMedia('(display-mode: standalone)').matches){
 /* the team page's Follow and Share buttons */
 $('view').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act]');if(!b)return;
   if(b.dataset.act==='fav'){favToggle(b.dataset.v);route(true)}
-  else if(b.dataset.act==='share')sharePage(t().shareTeamTxt(tn(b.dataset.v)))});
+  else if(b.dataset.act==='share'){const k=b.dataset.v,c=catOf(k)||D;sharePage(t().shareTeamTxt(c.teams[k]),'#team-'+k,c.key)}});
 /* "Site non officiel" badge and footer link: the legal notice, in a dialog (a tap outside it closes it) */
 document.addEventListener('click',e=>{const d=$('legal');
   if(e.target.closest&&e.target.closest('[data-legal]')){$('legalT').innerHTML=t().legal;$('legalX').setAttribute('aria-label',t().close);d.showModal();d.scrollTop=0}
@@ -1529,7 +1553,7 @@ addEventListener('hashchange',()=>route());route();hsTip();
    to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
    page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
    A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
-const BUILD='9fd908875ed2';
+const BUILD='e262b81c2fcd';
 let lastCheck=0;
 async function checkBuild(){
   if(Date.now()-lastCheck<30000)return;

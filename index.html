@@ -447,7 +447,9 @@ ul.rul{margin:0;padding-left:20px;display:grid;gap:6px}
 .tdl{margin:12px 0 0;font-size:14px}
 .tday{font:700 13px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:14px 2px 6px}
 .tml{overflow:hidden}.tmr{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border-top:1px solid var(--line);color:inherit;text-decoration:none}
-.tml .tmr:first-child{border-top:0}.tmr:hover{background:var(--violet-soft)}
+.tml .tmr:first-child{border-top:0}
+/* team page lists: the opponent's logo in its own column, as tall as the two lines beside it (name; home or away, arena) */
+.tmr.tg{grid-template-columns:54px 36px minmax(0,1fr) auto}.tglg{display:grid;place-items:center;width:36px;height:36px}.tmr:hover{background:var(--violet-soft)}
 .tmd b{display:block;font:700 15px var(--display)}.tmd span{font-size:12px;color:var(--muted)}
 .tmo{min-width:0}.tmo>div{display:flex;align-items:center;gap:6px;font-size:13px}.tmo>div b{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.tmo b.ph{color:var(--muted);font-weight:500}
 .tmo small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1210,8 +1212,8 @@ function tList(list,id){
     else if(played(g)){const r=us>th?'W':us<th?'L':'T';right=`${stlW(g)}<span class="chip ${r}">${t().resL[r]}</span><b class="ts">${us}–${th}</b>`}
     else if(g.status==='postponed'||g.status==='cancelled')right=`<span class="chip off">${esc(stLab(g.status))}</span>`;
     else right='<span class="chev">›</span>';
-    out+=`<a class="tmr" href="${link(g)}"><div class="tmd"><b>${tm(g.start)}</b><span>#${g.n}</span></div>
-     <div class="tmo"><div>${o.id?lg(o.id,20):''}<b${o.ph?' class="ph"':''}>${esc(o.name)}</b>${isKO(g)?`<em class="ck">${esc(stageLab(g))}</em>`:''}</div>
+    out+=`<a class="tmr tg" href="${link(g)}"><div class="tmd"><b>${tm(g.start)}</b><span>#${g.n}</span></div>
+     <span class="tglg">${o.id?lg(o.id,36):'<span class="lg empty" style="--s:36px"></span>'}</span><div class="tmo"><div><b${o.ph?' class="ph"':''}>${esc(o.name)}</b>${isKO(g)?`<em class="ck">${esc(stageLab(g))}</em>`:''}</div>
      <small>${home?t().homeL:t().awayL}${ar?' · '+esc(ar.name):''}</small></div><div class="tmr2">${right}</div></a>`;
   }
   return out+'</div>';
@@ -1472,7 +1474,7 @@ addEventListener('hashchange',()=>route());route();hsTip();
    to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
    page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
    A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
-const BUILD='fe6b7b701548';
+const BUILD='0a5673a0e1e1';
 let lastCheck=0;
 async function checkBuild(){
   if(Date.now()-lastCheck<30000)return;

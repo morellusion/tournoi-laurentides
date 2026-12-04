@@ -721,7 +721,7 @@ fr:{
  noMatch:'Aucun match trouvé',noMatchTip:'Essayez une autre équipe ou retirez le filtre de statut.',
  poolStandings:'Classement de la ronde préliminaire',poolPlayedOf:(a,b)=>`${a} match${a===1?'':'s'} joué${a===1?'':'s'} sur ${b}`,
  cols:['PJ','V','D','N','BP','BC','MP','PTS'],teamCols:['PJ','BP','BC','Diff','MP'],team:'Équipe',
- legendA:'▸ Ronde à la ronde dans chaque poule, puis les éliminatoires de l’horaire Spordle (voir le tableau). Points comptés ici : victoire 2, nulle 1, défaite 0; égalité départagée par les victoires, le moins de buts contre, puis le plus de buts pour. Le barème et les bris d’égalité du tournoi ne sont pas confirmés : ce classement peut différer de celui de Spordle.',
+ legendA:'▸ Ronde à la ronde dans chaque regroupement, puis les éliminatoires de l’horaire Spordle (voir le tableau). Points comptés ici : victoire 2, nulle 1, défaite 0; égalité départagée par les victoires, le moins de buts contre, puis le plus de buts pour. Le barème et les bris d’égalité du tournoi ne sont pas confirmés : ce classement peut différer de celui de Spordle.',
  legend:'▸ Les éliminatoires suivent l’horaire Spordle (voir le tableau). Points comptés ici : victoire 2, nulle 1, défaite 0; égalité départagée par les victoires, le moins de buts contre, puis le plus de buts pour. Le barème et les bris d’égalité du tournoi ne sont pas confirmés : ce classement peut différer de celui de Spordle.',
  legendNoKO:'▸ Le format des éliminatoires de cette catégorie n’est pas encore dans l’horaire Spordle. Points comptés ici : victoire 2, nulle 1, défaite 0; égalité départagée par les victoires, le moins de buts contre, puis le plus de buts pour. Le barème et les bris d’égalité du tournoi ne sont pas encore confirmés : ce classement peut différer de celui de Spordle.',noKO:'Les matchs éliminatoires de cette catégorie ne sont pas encore dans l’horaire Spordle.',
  statsTitle:'Statistiques du tournoi',kGames:'Matchs joués',kGoals:'Buts',kGpg:'Buts par match',kPim:'Minutes de punition',
@@ -839,7 +839,7 @@ const stageLab=g=>({r1:t().r1,qf:t().quarter,semi:t().semi,final:t().final,ko:t(
 const DIVS=D.divs&&D.divs.length?D.divs:[null];
 const inDiv=(id,dv)=>!dv||D.div[id]===dv;
 const divH=dv=>/^POOL\s/i.test(String(dv||''))?divLab(dv):t().divWord+' '+divLab(dv);
-const divLab=dv=>String(dv||'').replace(/^DIVISION\s+/i,'').replace(/^POOL\s+/i,LANG==='fr'?'Poule ':'Pool ').replace(/_/g,' ').toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase());
+const divLab=dv=>String(dv||'').replace(/^DIVISION\s+/i,'').replace(/^POOL\s+/i,LANG==='fr'?'Regroupement ':'Pool ').replace(/_/g,' ').toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase());
 const POOLLAB=DIVS.length>1?DIVS.map(divLab).join(' · '):D.pool;
 const played=g=>g.status==='played'&&g.score&&g.score.home!=null;
 const isLive=g=>g.status==='live'&&g.score&&g.score.home!=null,shown=g=>played(g)||isLive(g);
@@ -1510,7 +1510,7 @@ addEventListener('hashchange',()=>route());route();hsTip();
    to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
    page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
    A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
-const BUILD='6eea115283c4';
+const BUILD='7e6bfc756400';
 let lastCheck=0;
 async function checkBuild(){
   if(Date.now()-lastCheck<30000)return;

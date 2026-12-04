@@ -501,11 +501,12 @@ ul.rul{margin:0;padding-left:20px;display:grid;gap:6px}
 /* team page, as on the LQHF dashboard: the next game, four figures, compact game lists */
 .nxt{margin-top:14px;padding:14px 16px;border-top:4px solid #e46fb0}
 .nxt{position:relative}
-/* the next game's arena: its name in small grey text, and a round pin button at the top right for the directions */
+/* the next game's arena: its name in small grey text, and a round pin button for the directions (bottom right on the next-game card) */
 .nar{margin-top:6px;color:var(--muted);font-size:13px;padding-right:4px}
 .nmb{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--violet)}
 .nmb:hover{border-color:var(--violet)}.nmb svg{width:20px;height:20px}
 .nxt .nk{padding-right:48px}
+.nxt .nmb{top:auto;bottom:10px}.nxt .nar,.nxt .no{padding-right:52px}  /* every next-game card: the pin at the bottom right */
 
 .nk{font:700 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.nk b{color:#c2407f}
 .nw{font:800 italic 30px/1.1 var(--display);text-transform:uppercase;margin:2px 0 6px}.nw span{color:var(--violet);text-transform:none}
@@ -1648,7 +1649,7 @@ addEventListener('hashchange',()=>route());route();hsTip();
    to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
    page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
    A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
-const BUILD='82c275fd9be6';
+const BUILD='7308fd7b5942';
 let lastCheck=0;
 async function checkBuild(){
   if(Date.now()-lastCheck<30000)return;

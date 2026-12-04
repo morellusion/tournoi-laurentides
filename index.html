@@ -1323,7 +1323,7 @@ function nextHero(g,id,c=D){
   const days=Math.round((Date.parse(dkey(g.start))-Date.parse(tk))/864e5);
   return `<section class="card nxt" data-go="${c===D?link(g):catHref(c,'game-'+g.n)}" role="link" tabindex="0" aria-label="${esc(t().gameDetL)}"><div class="nk">${t().nextGame} · <b>${esc(t().relD(days))}</b>${c===D&&isKO(g)?` · ${esc(stageLab(g))}`:''}</div>
    <div class="nw">${esc(d0.dow)} ${esc(d0.md)} <span>· ${tm(g.start)}</span></div>
-   <div class="nopp">${home?t().vsLong:t().atLong} ${o.id?(c===D?lg(o.id,28):lgC(c,o.id,28)):''}<b${o.ph?' class="ph"':''}>${esc(o.name)}</b></div>
+   <div class="nopp">${home?t().vsLong:t().atLong} ${o.id?(c===D?lg(o.id,36):lgC(c,o.id,36)):''}<b${o.ph?' class="ph"':''}>${esc(o.name)}</b></div>
    ${ar?`<div class="nar">${esc(ar.name)}${ar.rink?' · '+esc(ar.rink):''}${ar.city?', '+esc(ar.city):''}</div><a class="nmb" href="${mapUrl(ar)}" target="_blank" rel="noopener" title="${esc(t().directions)}" aria-label="${esc(t().directions)} : ${esc(ar.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-7.5 7-13a7 7 0 1 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg></a>`:''}
    </section>`;
 }
@@ -1640,7 +1640,7 @@ addEventListener('hashchange',()=>route());route();hsTip();
    to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
    page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
    A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
-const BUILD='43a590199f03';
+const BUILD='afba4965d6fc';
 let lastCheck=0;
 async function checkBuild(){
   if(Date.now()-lastCheck<30000)return;

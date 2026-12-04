@@ -240,7 +240,9 @@ th[aria-sort] .sortb{color:var(--violet)}
 .pk .tx{flex:1;min-width:0}.pk .big{font:700 20px var(--display);color:var(--violet)}
 .pr{display:block;padding:11px 14px;color:var(--ink);text-decoration:none;border-top:1px solid var(--line)}
 .pr:first-child{border-top:0}.pr:hover{background:var(--violet-soft)}
-.pr .pn{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:6px}.pr .pn b{min-width:0}.pr .pn span{color:var(--muted);flex:none}
+.pr .pn{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;margin-bottom:8px}.pr .pn span{color:var(--muted);flex:none}
+/* each team: its logo (large enough to be read) beside its name; the home team's name and logo at the right */
+.pr .pn b{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:8px}.pr .pn b em{font-style:normal;min-width:0}.pr .pn b.pnh{justify-content:flex-end;text-align:right}.pr .pn b>.lg,.pr .pn b>.lgn{flex:none}
 .pbar{display:flex;height:22px;border-radius:2px;overflow:hidden;font:700 12px var(--display);letter-spacing:.04em}
 .pbar span{display:grid;place-items:center;min-width:0;overflow:hidden;white-space:nowrap}
 .pbar .ph{background:var(--violet);color:#fff}.pbar .pt_{background:var(--silver);color:#fff}.pbar .pa{background:var(--ink);color:var(--bg)}
@@ -1202,7 +1204,7 @@ function predSection(){
   const lv=G.filter(g=>g.status==='live'&&g.home&&g.away);
   const seg=(c,v)=>`<span class="${c}" style="flex:${Math.max(v,.001)}">${v>=.12?Math.round(v*100)+'%':''}</span>`;
   const next=up.length||lv.length?`<div class="card pcard"><div class="pch"><h3>${L.predNext}</h3></div>${[...lv,...up].filter(g=>g.pr).map(g=>{const o=gameOdds(g),d=dd(g.start),on=g.status==='live';
-    return `<a class="pr${on?' live':''}" href="${link(g)}"><div class="pn"><b>${lg(g.away,20)} ${esc(tn(g.away))}</b><span>${L.vs}</span><b>${esc(tn(g.home))} ${lg(g.home,20)}</b></div><div class="pbar" role="img" aria-label="${esc(tn(g.away))} ${Math.round(o.a*100)}%, ${L.pTie} ${Math.round(o.t*100)}%, ${esc(tn(g.home))} ${Math.round(o.h*100)}%">${seg('pa',o.a)}${seg('pt_',o.t)}${seg('ph',o.h)}</div><small>${on?`<b class="lvt">${liveLab(g)}${g.score&&g.score.home!=null?` · ${g.score.away}–${g.score.home}`:''}</b> · `:''}${d.dow} ${d.md}, ${tm(g.start)} · ${L.pExp} ${o.sa}–${o.sh} · ${L.pTie} ${Math.round(o.t*100)}%</small></a>`}).join('')}</div>`:'';
+    return `<a class="pr${on?' live':''}" href="${link(g)}"><div class="pn"><b>${lg(g.away,34)}<em>${esc(tn(g.away))}</em></b><span>${L.vs}</span><b class="pnh"><em>${esc(tn(g.home))}</em>${lg(g.home,34)}</b></div><div class="pbar" role="img" aria-label="${esc(tn(g.away))} ${Math.round(o.a*100)}%, ${L.pTie} ${Math.round(o.t*100)}%, ${esc(tn(g.home))} ${Math.round(o.h*100)}%">${seg('pa',o.a)}${seg('pt_',o.t)}${seg('ph',o.h)}</div><small>${on?`<b class="lvt">${liveLab(g)}${g.score&&g.score.home!=null?` · ${g.score.away}–${g.score.home}`:''}</b> · `:''}${d.dow} ${d.md}, ${tm(g.start)} · ${L.pExp} ${o.sa}–${o.sh} · ${L.pTie} ${Math.round(o.t*100)}%</small></a>`}).join('')}</div>`:'';
   /* no playoff game in the schedule yet: no title odds, only the next games */
   return semis.length||fin?`<h2>${L.pred}${infoBtn(L.predNote)} <small>${L.predSub}</small></h2>${picks}${live}${next}`:`<h2>${L.pred}${infoBtn(L.predNote)}</h2>${next||`<div class="card empty">${L.predNone}</div>`}`;
 }
@@ -1647,7 +1649,7 @@ addEventListener('hashchange',()=>route());route();hsTip();
    to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
    page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
    A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
-const BUILD='1cdd2cb46fb3';
+const BUILD='fd5c49f1998d';
 let lastCheck=0;
 async function checkBuild(){
   if(Date.now()-lastCheck<30000)return;

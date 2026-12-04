@@ -994,7 +994,8 @@ const poolPlayed=pool.filter(played).length;
 const now=new Date();
 const first=G.reduce((a,g)=>g.start<a?g.start:a,G[0].start);
 const poolEnd=pool.reduce((a,g)=>g.start>a?g.start:a,pool[0].start);
-const nextG=G.filter(g=>g.status==='scheduled'&&new Date(g.start)>=now).sort((a,b)=>a.start.localeCompare(b.start))[0];
+/* the next game: the first scheduled one not over yet (a game that started but that Spordle has not opened stays the next one until its end) */
+const nextG=G.filter(g=>g.status==='scheduled'&&new Date(g.end)>now).sort((a,b)=>a.start.localeCompare(b.start))[0];
 function statusLine(){
   if(nPlayed===G.length)return t().complete;
   if(!anyPlayed){const d=Math.ceil((new Date(first)-now)/864e5);return d>0?t().startsIn(d):t().startingNow}
@@ -1640,7 +1641,7 @@ addEventListener('hashchange',()=>route());route();hsTip();
    to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
    page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
    A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
-const BUILD='c8b1386264e5';
+const BUILD='4f889c31a2d2';
 let lastCheck=0;
 async function checkBuild(){
   if(Date.now()-lastCheck<30000)return;

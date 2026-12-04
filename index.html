@@ -276,6 +276,11 @@ details.pd[open]>summary .pdc{transform:rotate(45deg)}
    address bar there to share the page), the share button */
 .mast .wrap{position:relative}
 .tools{position:absolute;top:0;right:0;display:flex;gap:6px;z-index:2}
+/* tablet and computer: the "unofficial" flag in the top right corner, right under the language button, as on the LQHF
+   dashboard (on a phone it ends the title's line, see below) */
+@media(min-width:601px){.mast .wrap{position:relative}#uom{display:block;position:absolute;top:40px;right:0;z-index:2}
+ #uom .unoff{font:700 12px/1.4 var(--display);letter-spacing:.08em;text-transform:uppercase;padding:2px 8px 1px;white-space:nowrap}
+ .mtxt{padding-right:150px}}
 .tools button{display:grid;place-items:center;height:30px;font:700 13px var(--display);letter-spacing:.1em;text-transform:uppercase;background:transparent;color:#cfe9f9;border:1px solid rgba(255,255,255,.3);border-radius:4px;padding:0 10px;cursor:pointer}
 .tools button:hover{border-color:#fff;color:#fff}
 .tools #shr{padding:0 7px}.tools #shr[hidden]{display:none}
@@ -1336,7 +1341,7 @@ function notFound(){return `<div class="card empty"><b>${t().notFound}</b><a hre
 function chrome(){
   document.documentElement.lang=LANG;
   const uo=`<button type="button" class="unoff" data-legal aria-haspopup="dialog">${esc(t().unoff)}</button>`;
-  $('eb').innerHTML=`${esc(t().eyebrow)}${uo}`;$('h1b').textContent=t().edition;$('uom').innerHTML=uo;
+  $('eb').innerHTML=esc(t().eyebrow);$('h1b').textContent=t().edition;$('uom').innerHTML=uo;
   /* the category menu (the "hamburger"): the current category on the button, every category inside, the same tab kept;
      a pink star beside a category where a followed team plays */
   const tab=['schedule','stats'].includes((location.hash||'').slice(1))?location.hash:'#overview';
@@ -1521,7 +1526,7 @@ addEventListener('hashchange',()=>route());route();hsTip();
    to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
    page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
    A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
-const BUILD='60c5444ff91c';
+const BUILD='4fdc2a54d0e2';
 let lastCheck=0;
 async function checkBuild(){
   if(Date.now()-lastCheck<30000)return;

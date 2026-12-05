@@ -1080,8 +1080,10 @@ function standHTML(rows,q,legend,di=0){
 }
 function stripHTML(){
   const nx=G.find(g=>g.status==='live')||nextG||[...G].reverse().find(played)||G[0];
+  /* games that start at the same time as the next one are all "next game" (none picked over the other) */
+  const nxS=new Set(nx===nextG?G.filter(g=>g.status==='scheduled'&&g.start===nextG.start):[nx]);
   const card=g=>{
-    const d=dd(g.start),h=slotName(g,'home'),a=slotName(g,'away'),sc=shown(g),pl=played(g),isN=g===nx;
+    const d=dd(g.start),h=slotName(g,'home'),a=slotName(g,'away'),sc=shown(g),pl=played(g),isN=nxS.has(g);
     const side=(s,v,o)=>`<div class="tt${s.ph?' ph':''}${pl?(v>o?' win':' lose'):''}">${lg(s.id,28)}<span class="nm" title="${esc(s.name)}">${esc(s.name)}</span>${sc?`<span class="sq">${v}</span>`:'<span></span>'}</div>`;
     const stage=isKO(g)?stageLab(g):'';
     const tag=g.status==='live'?liveLab(g):isN&&!sc?t().nextGame:(sc?t().status.played:'');
@@ -1508,7 +1510,7 @@ function route(keepScroll){
   $('tabs').innerHTML=tabs;
   {const b=$('lang');b.textContent=t().sel;b.setAttribute('aria-label',t().selLabel);b.setAttribute('lang',LANG==='fr'?'en':'fr');
    const sh=$('shr');sh.setAttribute('aria-label',t().shareLabel);sh.title=t().shareLabel}
-  const sp=$('strip');if(sp&&sp.querySelector){const n=sp.querySelector('.next');if(n)sp.scrollLeft=n.offsetLeft-sp.offsetLeft-(sp.clientWidth-n.offsetWidth)/2}
+  const sp=$('strip');if(sp&&sp.querySelector){const ns=sp.querySelectorAll('.next'),n=ns[0],z=ns[ns.length-1];if(n)sp.scrollLeft=n.offsetLeft-sp.offsetLeft-(sp.clientWidth-(z.offsetLeft+z.offsetWidth-n.offsetLeft))/2}
   if(h==='schedule')fillSched();
   if(h==='stats')fillPlayers();
   if(keepScroll!==true)window.scrollTo(0,0);
@@ -1662,7 +1664,7 @@ addEventListener('hashchange',()=>route());route();hsTip();
    to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
    page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
    A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
-const BUILD='66fe14f347af';
+const BUILD='2e1e3d37a020';
 let lastCheck=0;
 async function checkBuild(){
   if(Date.now()-lastCheck<30000)return;

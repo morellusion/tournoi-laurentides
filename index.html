@@ -390,6 +390,7 @@ td.wl{white-space:normal}
 .gbh .big{color:#fff}.gbh .big .l,.gbh .big .dash{color:#fff;opacity:.45}.gbh .big.tbd{color:#c9d6ea}
 .gbh .brel{color:var(--hero-accent)}.gbh .bper,.gbh .sosc{color:#c9d6ea}
 .gbh .bper.lv{color:#ff8a80}
+.bper.lv[data-tip]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
 .gbh .bst{margin-top:10px;justify-content:center}
 .gbh .chip.played{background:#fff;color:var(--hero)}
 .gbh .chip.up,.gbh .chip.off{background:rgba(255,255,255,.14);color:#fff}
@@ -965,7 +966,7 @@ const hideTip=()=>{TIP.hidden=true};
 document.addEventListener('mouseover',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');el?showTip(el):hideTip()});
 document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');el?showTip(el):hideTip()});
 /* a tap shows the tip and keeps it; the warning sign inside a game row shows its tip instead of opening the game */
-document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('i[data-tip],button.info');
+document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('i[data-tip],button.info,.bper[data-tip]');
   if(el&&el.closest('a'))e.preventDefault();el?showTip(el):hideTip()});
 addEventListener('scroll',hideTip,true);
 const INFO_SVG='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="4.9" r="1" fill="currentColor"/><path d="M8 7.3v4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
@@ -1446,7 +1447,9 @@ function gameView(n){
   const status=lv?`<span class="chip live">${esc(t().status.live)}</span>`:sc?`<span class="chip played">${t().finalL}</span>${stlW(g)}`:`<span class="chip ${g.status==='scheduled'?'up':'off'}">${esc(stLab(g.status))}</span>`;
   const td=new Date(),tk=`${td.getFullYear()}-${String(td.getMonth()+1).padStart(2,'0')}-${String(td.getDate()).padStart(2,'0')}`;
   const days=Math.round((Date.parse(dkey(g.start))-Date.parse(tk))/864e5);
-  const mid=sc||lv?`<div class="big">${lose('away')?`<span class="l">${g.score.away}</span>`:g.score.away}<span class="dash">–</span>${lose('home')?`<span class="l">${g.score.home}</span>`:g.score.home}</div>${lv&&livePer(g)?`<div class="bper lv">${esc(PERLAB[LANG][livePer(g)]||'')}</div>`:''}${lv&&g.live&&g.live.lastEventAt?`<div class="bper">${t().lastEv} ${esc(g.live.lastEventAt)}</div>`:''}`
+  const mid=sc||lv?`<div class="big">${lose('away')?`<span class="l">${g.score.away}</span>`:g.score.away}<span class="dash">–</span>${lose('home')?`<span class="l">${g.score.home}</span>`:g.score.home}</div>${(()=>{/* the time of Spordle's last event, in a tooltip on the period (hover, focus or tap) */
+    const le=lv&&g.live&&g.live.lastEventAt?t().lastEv.charAt(0).toUpperCase()+t().lastEv.slice(1)+' '+g.live.lastEventAt:'',p=lv&&livePer(g)?PERLAB[LANG][livePer(g)]||'':'';
+    return p?`<div class="bper lv"${le?` data-tip="${esc(le)}" tabindex="0"`:''}>${esc(p)}</div>`:le?`<div class="bper">${esc(le)}</div>`:''})()}`
     :g.status==='scheduled'?`<div class="big tm">${tm(g.start)}</div>${days>=0?`<div class="brel">${esc(t().relD(days))}</div>`:''}`:`<div class="big tbd">${t().vs}</div>`;
 
   const IPIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-7.5 7-13a7 7 0 1 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg>';
@@ -1664,7 +1667,7 @@ addEventListener('hashchange',()=>route());route();hsTip();
    to the foreground, version.json (fetched past every cache) says which build is online; if it is not this one, the
    page reloads at a new URL (?b=<build>, which no cache holds) and keeps its category, page (the #hash) and language.
    A build already tried once in this tab is not retried, so a cache that still serves the old page cannot loop. */
-const BUILD='98db121e28bb';
+const BUILD='9c814d4feece';
 let lastCheck=0;
 async function checkBuild(){
   if(Date.now()-lastCheck<30000)return;
